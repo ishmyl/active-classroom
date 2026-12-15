@@ -297,6 +297,9 @@
           <span class="px-3 py-1.5 rounded-xl bg-emerald-50 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 text-xs font-bold">
             <i class="fa-solid fa-user-shield mr-1"></i> Teacher Mode • Mr. Ishmael Olarte
           </span>
+          <span id="teacherCloudStatusPill" onclick="switchTab('roster')" class="cursor-pointer px-3 py-1.5 rounded-xl bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300 border border-slate-200 dark:border-slate-700 text-xs font-bold" title="Configure Live Cloud Sync">
+            <i class="fa-solid fa-cloud text-slate-400 mr-1"></i> Local Mode
+          </span>
           <button id="previewStudentBtn" onclick="toggleStudentPreviewMode()" class="px-3 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-800 dark:bg-indigo-950/60 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800 text-xs font-bold transition">
             <i class="fa-solid fa-eye mr-1"></i> Preview Student Portal
           </button>
@@ -715,18 +718,71 @@
 
           <!-- Right 7 Cols: Question Generator Matrix & Live Preview -->
           <div class="lg:col-span-7 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-4">
+            <!-- Google Gemini API Key & Model Config Card (Teacher-Only) -->
+            <div class="p-4 rounded-2xl bg-gradient-to-r from-indigo-950 via-msyNavy to-slate-900 text-white border border-indigo-700/60 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                  <span class="w-7 h-7 rounded-lg bg-amber-400 text-slate-950 flex items-center justify-center text-xs font-extrabold">
+                    <i class="fa-solid fa-sparkles"></i>
+                  </span>
+                  <div>
+                    <h3 class="text-xs sm:text-sm font-extrabold">Google Gemini API — Unlimited AI Question Engine</h3>
+                    <p class="text-[10px] text-blue-200">Teacher-only key stored locally • Never shared with students</p>
+                  </div>
+                </div>
+                <span id="geminiConnectionBadge" class="px-2.5 py-0.5 rounded-full bg-amber-500/20 border border-amber-400/40 text-amber-300 text-[10px] font-extrabold">
+                  Offline Fallback Ready
+                </span>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-12 gap-2">
+                <div class="sm:col-span-6 relative">
+                  <input id="geminiApiKeyInput" type="password" placeholder="Paste free Gemini API Key (AIzaSy...)" class="w-full rounded-xl border border-blue-700 bg-blue-950/80 pl-3 pr-9 py-2 text-xs font-mono text-white placeholder-blue-400 focus:border-amber-400 outline-none" />
+                  <button type="button" onclick="togglePasswordVisibility('geminiApiKeyInput', this)" class="absolute right-2.5 top-1/2 -translate-y-1/2 text-blue-300 hover:text-white text-xs" title="Show/Hide Key">
+                    <i class="fa-solid fa-eye"></i>
+                  </button>
+                </div>
+                <div class="sm:col-span-3">
+                  <select id="geminiModelSelect" class="w-full rounded-xl border border-blue-700 bg-blue-950/80 px-2.5 py-2 text-xs font-bold text-white focus:border-amber-400 outline-none">
+                    <option value="gemini-3.8-flash">gemini-3.8-flash (Fast)</option>
+                    <option value="gemini-3.6-flash">gemini-3.6-flash</option>
+                    <option value="gemini-4-hydrogen">gemini-4-hydrogen</option>
+                    <option value="gemini-4-neon">gemini-4-neon</option>
+                  </select>
+                </div>
+                <div class="sm:col-span-3 flex gap-1.5">
+                  <button type="button" onclick="saveAndTestGeminiKey()" class="flex-1 py-2 px-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-extrabold transition whitespace-nowrap">
+                    <i class="fa-solid fa-plug-circle-check mr-1"></i> Save & Test
+                  </button>
+                </div>
+              </div>
+              <div class="flex flex-wrap items-center justify-between gap-2 text-[10px] text-blue-200">
+                <span>Get a free key at <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer" class="underline text-amber-300 font-bold">aistudio.google.com/apikey</a></span>
+                <button type="button" onclick="clearGeminiApiKey()" class="text-rose-300 hover:text-rose-200 underline">Remove Saved Key</button>
+              </div>
+            </div>
+
             <div class="flex flex-wrap items-center justify-between gap-2">
               <h2 class="font-extrabold text-base flex items-center gap-2">
                 <i class="fa-solid fa-wand-magic-sparkles text-amber-500"></i> BAA-Aligned Question Generator
               </h2>
               <div class="flex rounded-xl bg-slate-100 dark:bg-slate-800 p-1 text-xs font-bold">
-                <button onclick="setStudioMode('plan')" id="studioModePlanBtn" class="px-3 py-1 rounded-lg bg-white dark:bg-slate-700 shadow-sm">Mode A: Teaching Plan</button>
-                <button onclick="setStudioMode('notes')" id="studioModeNotesBtn" class="px-3 py-1 rounded-lg text-slate-500">Mode B: Upload Notes</button>
+                <button onclick="setStudioMode('ai')" id="studioModeAiBtn" class="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-700 shadow-sm">✨ Custom AI Prompt</button>
+                <button onclick="setStudioMode('plan')" id="studioModePlanBtn" class="px-2.5 py-1 rounded-lg text-slate-500">Teaching Plan</button>
+                <button onclick="setStudioMode('notes')" id="studioModeNotesBtn" class="px-2.5 py-1 rounded-lg text-slate-500">Upload Notes</button>
               </div>
             </div>
 
-            <!-- Mode A Options -->
-            <div id="studioModePlanBox" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <!-- Mode AI: Custom Prompt / Any Biology Topic -->
+            <div id="studioModeAiBox" class="space-y-2">
+              <label class="block text-xs font-bold text-slate-600 dark:text-slate-300">
+                Custom AI Biology Prompt (Works for any Biology topic, lab practical, or exam style)
+              </label>
+              <textarea id="studioCustomAiPromptInput" rows="2" placeholder="e.g., Generate HKDSE-style data-response questions on competitive vs non-competitive enzyme inhibition for Form 5A..." class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 p-2.5 text-xs"></textarea>
+            </div>
+
+            <!-- Mode Plan Options -->
+            <div id="studioModePlanBox" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
                 <label class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1">Curriculum Depth</label>
                 <select id="studioDepthSelect" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-xs font-semibold">
@@ -734,26 +790,58 @@
                   <option value="Beyond-Outline Extension">Beyond-Outline Extension (Experimental / Clinical / Macao Ecology)</option>
                 </select>
               </div>
+              <div class="p-2.5 rounded-xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800 text-[11px] text-emerald-900 dark:text-emerald-200 flex items-center">
+                <i class="fa-solid fa-circle-info mr-1.5 text-emerald-600"></i> Uses selected 2026–2027 MSY Teaching Plan unit & BAA codes.
+              </div>
+            </div>
+
+            <!-- Mode Notes Upload -->
+            <div id="studioModeNotesBox" class="hidden space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <label class="block text-xs font-bold text-slate-600 dark:text-slate-300">Paste Lesson Notes or Upload Text/Markdown/CSV Handout</label>
+                <label class="cursor-pointer px-2.5 py-1 rounded-lg bg-slate-200 dark:bg-slate-700 text-[11px] font-bold hover:bg-slate-300">
+                  <i class="fa-solid fa-file-arrow-up mr-1"></i> Load File
+                  <input type="file" accept=".txt,.md,.csv" onchange="handleStudioNotesFileUpload(event)" class="hidden" />
+                </label>
+              </div>
+              <textarea id="studioCustomNotesInput" rows="3" placeholder="Paste lecture notes, lab results, or key terms here..." class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 p-2.5 text-xs"></textarea>
+            </div>
+
+            <!-- Shared Generation Parameters (Count, Bloom's Level, Language) -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
               <div>
-                <label class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1">Number of Questions to Generate</label>
+                <label class="block text-[11px] font-bold text-slate-500 mb-1">Question Count</label>
                 <select id="studioQuestionCountSelect" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-xs font-semibold">
-                  <option value="3">3 Questions (Quick Exit Quiz)</option>
-                  <option value="5" selected>5 Questions (Standard Chapter Set)</option>
-                  <option value="8">8 Questions (Full Chapter Assessment)</option>
+                  <option value="3">3 Questions (Exit Ticket)</option>
+                  <option value="5" selected>5 Questions (Standard)</option>
+                  <option value="8">8 Questions (Quiz)</option>
+                  <option value="10">10 Questions (Unit Test)</option>
+                  <option value="15">15 Questions (Full Set)</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-slate-500 mb-1">Bloom's Cognitive Level</label>
+                <select id="studioBloomSelect" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-xs font-semibold">
+                  <option value="Mixed (L2–L5)">Mixed (L2–L5 MSY Standard)</option>
+                  <option value="L1–L2 Remember & Understand">L1–L2 Recall & Understand</option>
+                  <option value="L3–L4 Apply & Analyze">L3–L4 Apply & Analyze</option>
+                  <option value="L5–L6 Evaluate & Data-Response">L5–L6 Evaluate / Data-Response</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-slate-500 mb-1">Output Language</label>
+                <select id="studioLanguageSelect" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-xs font-semibold">
+                  <option value="English (MSY Secondary English Section)">English (MSY Standard)</option>
+                  <option value="Bilingual English + Traditional Chinese (繁體中文)">Bilingual (EN + 繁體中文)</option>
+                  <option value="Traditional Chinese (繁體中文)">Traditional Chinese (繁體中文)</option>
                 </select>
               </div>
             </div>
 
-            <!-- Mode B Notes Upload -->
-            <div id="studioModeNotesBox" class="hidden space-y-2">
-              <label class="block text-xs font-bold text-slate-600 dark:text-slate-300">Paste Lesson Notes or Key Concepts (Auto-tagged to Selected Unit's BAA)</label>
-              <textarea id="studioCustomNotesInput" rows="3" placeholder="Paste lecture notes, lab results, or key terms here..." class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 p-2.5 text-xs"></textarea>
-            </div>
-
             <!-- Action Buttons -->
             <div class="flex flex-wrap items-center gap-2.5">
-              <button onclick="generateAlignedQuestions()" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold shadow-sm transition">
-                <i class="fa-solid fa-bolt mr-1.5"></i> Generate & Link BAA Questions
+              <button id="generateAlignedBtn" onclick="generateAlignedQuestions()" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold shadow-sm transition flex items-center gap-1.5">
+                <i class="fa-solid fa-wand-magic-sparkles"></i> <span>Generate with Gemini AI</span>
               </button>
               <button onclick="assignCurrentStudioUnitToClass()" class="px-4 py-2.5 rounded-xl bg-msyNavy hover:bg-blue-950 text-white text-xs font-extrabold shadow-sm transition">
                 <i class="fa-solid fa-bullhorn mr-1.5"></i> Assign & Notify Class Now
@@ -1017,15 +1105,39 @@
                 <div class="space-y-1.5 min-w-0 flex-1">
                   <div class="flex flex-wrap gap-1">
                     <span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[10px] font-bold">Browser-Only Access</span>
-                    <span class="px-2 py-0.5 rounded bg-indigo-100 text-indigo-800 text-[10px] font-bold">AI-Proctor Shield</span>
+                    <span id="qrAutoSyncBadge" class="px-2 py-0.5 rounded bg-slate-200 text-slate-700 text-[10px] font-bold">Local Offline Link</span>
                   </div>
                   <p class="text-[11px] text-slate-600 dark:text-slate-300">
-                    Students scan or open in mobile Safari/Chrome. Installation is blocked; AI-lookup switching and screenshots are monitored.
+                    Students scan or open in mobile Safari/Chrome. When Live Cloud Sync is connected, the QR link auto-connects student phones to your classroom!
                   </p>
                   <button onclick="copyLiveAppUrl()" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold transition">
                     <i class="fa-solid fa-copy mr-1"></i> Copy Student Game Link
                   </button>
                 </div>
+              </div>
+            </div>
+
+            <!-- Live Online Multi-Device Cloud Sync (Firebase Realtime Database) -->
+            <div class="pt-3 border-t border-slate-200 dark:border-slate-800 space-y-2.5">
+              <div class="flex items-center justify-between">
+                <h4 class="text-xs font-bold uppercase tracking-wider text-blue-700 dark:text-blue-400">
+                  <i class="fa-solid fa-cloud-bolt mr-1"></i> Live Classroom Cloud Sync (Firebase RTDB)
+                </h4>
+                <span id="cloudSyncPanelStatusBadge" class="px-2 py-0.5 rounded bg-slate-200 text-slate-700 dark:bg-slate-800 dark:text-slate-300 text-[10px] font-bold">
+                  Not Connected
+                </span>
+              </div>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400">
+                Paste your free Firebase Realtime Database URL (e.g. <code class="font-mono">https://msy-bio-default-rtdb.firebaseio.com</code>) so chapter tasks, AI-generated questions, scores, and IntegritySentinel alerts sync live across your MacBook and all student phones.
+              </p>
+              <div class="flex gap-2">
+                <input id="firebaseDbUrlInput" type="url" placeholder="https://your-project-default-rtdb.firebaseio.com" class="flex-1 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-xs font-mono" />
+                <button type="button" onclick="connectFirebaseCloudSync()" class="px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition whitespace-nowrap">
+                  Connect
+                </button>
+                <button type="button" onclick="disconnectFirebaseCloudSync()" class="px-2.5 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 dark:bg-slate-800 text-xs font-bold transition" title="Disconnect Cloud Sync">
+                  <i class="fa-solid fa-link-slash"></i>
+                </button>
               </div>
             </div>
           </div>
@@ -1723,7 +1835,48 @@
       STATS: "msy_bio_stats_v2026_baa",
       OPEN_TASKS: "msy_bio_open_tasks_v2026_baa",
       STRICT_LOGIN: "msy_bio_strict_login_v2026",
-      INTEGRITY: "msy_bio_integrity_v2026"
+      INTEGRITY: "msy_bio_integrity_v2026",
+      GEMINI_KEY: "msy_bio_gemini_key_v1",
+      GEMINI_MODEL: "msy_bio_gemini_model_v1",
+      FIREBASE_URL: "msy_bio_firebase_rtdb_url_v1"
+    };
+
+    const BASE_APP_URL = "https://ishmyl.github.io/active-classroom/";
+
+    function getStudentShareUrl() {
+      const dbUrl = (state.firebaseDbUrl || "").trim();
+      if (!dbUrl) return BASE_APP_URL;
+      return `${BASE_APP_URL}?db=${encodeURIComponent(dbUrl)}`;
+    }
+
+    let state = {
+      role: null,
+      previewAsStudent: false,
+      currentStudent: null,
+      strictNameLogin: false,
+      firebaseDbUrl: "",
+      cloudConnected: false,
+      lastCloudSyncAt: 0,
+      activeTab: "arena",
+      questions: [],
+      roster: [],
+      attemptStats: [],
+      integrityLogs: [],
+      lockedStudents: {},
+      autoLockThreshold: 3,
+      squadScores: [0, 0, 0, 0],
+      openTasks: {
+        "Form 4C": { unitId: "4C-W1-3", active: true, assignedAt: Date.now() },
+        "Form 5A": { unitId: "5A-W1-2", active: true, assignedAt: Date.now() },
+        "Form 6A": { unitId: "6A-W1-4", active: true, assignedAt: Date.now() }
+      },
+      arenaFilteredQuestions: [],
+      arenaCurrentIndex: 0,
+      arenaAnsweredCurrent: false,
+      arenaCurrentOptionMap: [],
+      studioSelectedForm: "Form 6A",
+      studioSelectedUnitId: "6A-W1-4",
+      studioGenMode: "ai"
     };
 
     const LIVE_APP_URL = "https://ishmyl.github.io/active-classroom/";
@@ -1815,6 +1968,241 @@
       } catch (e) {
         state.strictNameLogin = false;
       }
+
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const queryDb = params.get("db");
+        if (queryDb && /^https:\/\/[a-z0-9.-]+\.firebaseio\.com\/?$/i.test(queryDb.trim())) {
+          state.firebaseDbUrl = queryDb.trim().replace(/\/+$/, "");
+          localStorage.setItem(STORAGE_KEYS.FIREBASE_URL, state.firebaseDbUrl);
+        } else {
+          const savedDb = localStorage.getItem(STORAGE_KEYS.FIREBASE_URL) || "";
+          state.firebaseDbUrl = savedDb.trim().replace(/\/+$/, "");
+        }
+      } catch (e) {
+        state.firebaseDbUrl = "";
+      }
+    }
+
+    function savePersistedState(skipCloudPush = false) {
+      try {
+        localStorage.setItem(STORAGE_KEYS.QUESTIONS, JSON.stringify(state.questions));
+        localStorage.setItem(STORAGE_KEYS.ROSTER, JSON.stringify(state.roster));
+        localStorage.setItem(STORAGE_KEYS.STATS, JSON.stringify(state.attemptStats));
+        localStorage.setItem(STORAGE_KEYS.OPEN_TASKS, JSON.stringify(state.openTasks));
+        localStorage.setItem(STORAGE_KEYS.STRICT_LOGIN, String(state.strictNameLogin));
+        localStorage.setItem(STORAGE_KEYS.INTEGRITY, JSON.stringify({
+          logs: state.integrityLogs,
+          lockedStudents: state.lockedStudents,
+          autoLockThreshold: state.autoLockThreshold
+        }));
+      } catch (e) {
+        console.warn("Storage warning:", e);
+      }
+      updateArchiveCountBadge();
+      if (!skipCloudPush && state.firebaseDbUrl) {
+        pushClassroomStateToCloud();
+      }
+    }
+
+    /*************************************************************************
+     * 4B. LIVE FIREBASE REALTIME DB SYNC (ZERO-BUNDLER REST SYNC)
+     *************************************************************************/
+    let cloudPollTimer = null;
+
+    function updateCloudStatusIndicators() {
+      const headerPill = document.getElementById("teacherCloudStatusPill");
+      const panelBadge = document.getElementById("cloudSyncPanelStatusBadge");
+      const qrBadge = document.getElementById("qrAutoSyncBadge");
+      const urlInput = document.getElementById("firebaseDbUrlInput");
+
+      if (urlInput && !urlInput.value && state.firebaseDbUrl) {
+        urlInput.value = state.firebaseDbUrl;
+      }
+
+      if (state.firebaseDbUrl && state.cloudConnected) {
+        if (headerPill) {
+          headerPill.className = "cursor-pointer px-3 py-1.5 rounded-xl bg-blue-50 text-blue-800 dark:bg-blue-950/60 dark:text-blue-300 border border-blue-200 dark:border-blue-800 text-xs font-bold";
+          headerPill.innerHTML = `<i class="fa-solid fa-cloud-check text-emerald-500 mr-1"></i> Live Cloud Sync`;
+        }
+        if (panelBadge) {
+          panelBadge.className = "px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300 text-[10px] font-bold";
+          panelBadge.textContent = "Connected • Live";
+        }
+        if (qrBadge) {
+          qrBadge.className = "px-2 py-0.5 rounded bg-blue-100 text-blue-800 text-[10px] font-bold";
+          qrBadge.textContent = "Auto-Connect Cloud QR";
+        }
+      } else {
+        if (headerPill) {
+          headerPill.className = "cursor-pointer px-3 py-1.5 rounded-xl bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300 border border-slate-200 dark:border-slate-700 text-xs font-bold";
+          headerPill.innerHTML = `<i class="fa-solid fa-cloud text-slate-400 mr-1"></i> Local Mode`;
+        }
+        if (panelBadge) {
+          panelBadge.className = "px-2 py-0.5 rounded bg-slate-200 text-slate-700 dark:bg-slate-800 dark:text-slate-300 text-[10px] font-bold";
+          panelBadge.textContent = "Not Connected";
+        }
+        if (qrBadge) {
+          qrBadge.className = "px-2 py-0.5 rounded bg-slate-200 text-slate-700 text-[10px] font-bold";
+          qrBadge.textContent = "Local Offline Link";
+        }
+      }
+    }
+
+    async function pushClassroomStateToCloud() {
+      if (!state.firebaseDbUrl) return;
+      const base = state.firebaseDbUrl.replace(/\/+$/, "");
+      try {
+        if (state.role === "teacher") {
+          await fetch(`${base}/msy_classroom_config.json`, {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              questions: state.questions,
+              roster: state.roster,
+              openTasks: state.openTasks,
+              strictNameLogin: state.strictNameLogin,
+              autoLockThreshold: state.autoLockThreshold,
+              lockedStudents: state.lockedStudents,
+              updatedAt: Date.now()
+            })
+          });
+        }
+        if (state.currentStudent && state.role === "student" && !state.previewAsStudent) {
+          const sKey = IntegritySentinel.getStudentKey(state.currentStudent);
+          const myStats = state.attemptStats.filter(st => st.studentKey === sKey);
+          const myLogs = state.integrityLogs.filter(lg => lg.studentKey === sKey);
+          await fetch(`${base}/msy_student_telemetry/${encodeURIComponent(sKey)}.json`, {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              stats: myStats,
+              logs: myLogs,
+              updatedAt: Date.now()
+            })
+          });
+        }
+        state.cloudConnected = true;
+        updateCloudStatusIndicators();
+      } catch (e) {
+        console.warn("Cloud push skipped:", e);
+      }
+    }
+
+    async function pullClassroomStateFromCloud() {
+      if (!state.firebaseDbUrl) return;
+      const base = state.firebaseDbUrl.replace(/\/+$/, "");
+      try {
+        const cfgRes = await fetch(`${base}/msy_classroom_config.json`);
+        if (cfgRes.ok) {
+          const cfg = await cfgRes.json();
+          if (cfg && typeof cfg === "object") {
+            let changed = false;
+            if (Array.isArray(cfg.questions) && cfg.questions.length > 0 && state.role !== "teacher") {
+              state.questions = sanitizeQuestionsIntoVault(cfg.questions);
+              changed = true;
+            }
+            if (Array.isArray(cfg.roster) && cfg.roster.length > 0 && state.role !== "teacher") {
+              state.roster = cfg.roster;
+              changed = true;
+            }
+            if (cfg.openTasks && state.role !== "teacher") {
+              const prevTaskStr = JSON.stringify(state.openTasks);
+              state.openTasks = cfg.openTasks;
+              if (prevTaskStr !== JSON.stringify(cfg.openTasks)) changed = true;
+            }
+            if (typeof cfg.strictNameLogin === "boolean") {
+              state.strictNameLogin = cfg.strictNameLogin;
+            }
+            if (typeof cfg.autoLockThreshold === "number") {
+              state.autoLockThreshold = cfg.autoLockThreshold;
+            }
+            if (cfg.lockedStudents && state.role !== "teacher") {
+              state.lockedStudents = cfg.lockedStudents;
+            }
+            state.cloudConnected = true;
+            updateCloudStatusIndicators();
+
+            if (!state.role) {
+              populateLoginClassDropdown();
+            } else if (state.role === "student" && !state.previewAsStudent) {
+              enforceStudentAutoLockScreen();
+              if (changed) refreshStudentAssignedTask();
+            }
+          }
+        }
+
+        if (state.role === "teacher") {
+          const telRes = await fetch(`${base}/msy_student_telemetry.json`);
+          if (telRes.ok) {
+            const telData = await telRes.json();
+            if (telData && typeof telData === "object") {
+              const mergedStats = [];
+              const mergedLogs = [];
+              Object.values(telData).forEach(entry => {
+                if (entry && Array.isArray(entry.stats)) mergedStats.push(...entry.stats);
+                if (entry && Array.isArray(entry.logs)) mergedLogs.push(...entry.logs);
+              });
+              if (mergedStats.length > 0) state.attemptStats = mergedStats;
+              if (mergedLogs.length > 0) {
+                mergedLogs.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
+                state.integrityLogs = mergedLogs;
+                if (state.autoLockThreshold > 0) {
+                  const counts = {};
+                  mergedLogs.forEach(l => { counts[l.studentKey] = (counts[l.studentKey] || 0) + 1; });
+                  Object.keys(counts).forEach(k => {
+                    if (counts[k] >= state.autoLockThreshold) state.lockedStudents[k] = true;
+                  });
+                }
+              }
+              if (state.activeTab === "dashboard") renderProctorMonitor();
+              if (state.activeTab === "roster") renderRosterTable();
+            }
+          }
+        }
+      } catch (e) {
+        console.warn("Cloud poll warning:", e);
+      }
+    }
+
+    function startCloudSyncLoop() {
+      if (cloudPollTimer) clearInterval(cloudPollTimer);
+      if (!state.firebaseDbUrl) {
+        updateCloudStatusIndicators();
+        return;
+      }
+      pullClassroomStateFromCloud();
+      cloudPollTimer = setInterval(pullClassroomStateFromCloud, 2200);
+    }
+
+    async function connectFirebaseCloudSync() {
+      const raw = (document.getElementById("firebaseDbUrlInput")?.value || "").trim().replace(/\/+$/, "");
+      if (!/^https:\/\/[a-z0-9.-]+\.firebaseio\.com$/i.test(raw)) {
+        showToast("Enter a valid Firebase Realtime DB URL (https://...firebaseio.com).", "error");
+        return;
+      }
+      state.firebaseDbUrl = raw;
+      localStorage.setItem(STORAGE_KEYS.FIREBASE_URL, raw);
+      await pushClassroomStateToCloud();
+      startCloudSyncLoop();
+      const qrBox = document.getElementById("teacherStudentQrBox");
+      if (qrBox) qrBox.innerHTML = "";
+      renderRosterTable();
+      showToast("Live Cloud Sync connected! Student QR link updated with auto-connect.", "success");
+    }
+
+    function disconnectFirebaseCloudSync() {
+      state.firebaseDbUrl = "";
+      state.cloudConnected = false;
+      localStorage.removeItem(STORAGE_KEYS.FIREBASE_URL);
+      if (cloudPollTimer) clearInterval(cloudPollTimer);
+      const inp = document.getElementById("firebaseDbUrlInput");
+      if (inp) inp.value = "";
+      const qrBox = document.getElementById("teacherStudentQrBox");
+      if (qrBox) qrBox.innerHTML = "";
+      renderRosterTable();
+      updateCloudStatusIndicators();
+      showToast("Disconnected from Cloud Sync (Switched to Local Mode).", "info");
     }
 
     function savePersistedState() {
@@ -2118,13 +2506,19 @@
     }
 
     function copyLiveAppUrl() {
+      const shareUrl = getStudentShareUrl();
       const temp = document.createElement("input");
-      temp.value = LIVE_APP_URL;
+      temp.value = shareUrl;
       document.body.appendChild(temp);
       temp.select();
       document.execCommand("copy");
       temp.remove();
-      showToast("Copied student game URL: " + LIVE_APP_URL, "success");
+      showToast(
+        state.firebaseDbUrl
+          ? "Copied Live Cloud Auto-Connect Student URL!"
+          : "Copied student game URL: " + shareUrl,
+        "success"
+      );
     }
 
     /*************************************************************************
@@ -2945,14 +3339,304 @@
 
     function setStudioMode(mode) {
       state.studioGenMode = mode;
+      document.getElementById("studioModeAiBox").classList.toggle("hidden", mode !== "ai");
       document.getElementById("studioModePlanBox").classList.toggle("hidden", mode !== "plan");
       document.getElementById("studioModeNotesBox").classList.toggle("hidden", mode !== "notes");
+      document.getElementById("studioModeAiBtn").className = mode === "ai"
+        ? "px-2.5 py-1 rounded-lg bg-white dark:bg-slate-700 shadow-sm"
+        : "px-2.5 py-1 rounded-lg text-slate-500";
       document.getElementById("studioModePlanBtn").className = mode === "plan"
-        ? "px-3 py-1 rounded-lg bg-white dark:bg-slate-700 shadow-sm"
-        : "px-3 py-1 rounded-lg text-slate-500";
+        ? "px-2.5 py-1 rounded-lg bg-white dark:bg-slate-700 shadow-sm"
+        : "px-2.5 py-1 rounded-lg text-slate-500";
       document.getElementById("studioModeNotesBtn").className = mode === "notes"
-        ? "px-3 py-1 rounded-lg bg-white dark:bg-slate-700 shadow-sm"
-        : "px-3 py-1 rounded-lg text-slate-500";
+        ? "px-2.5 py-1 rounded-lg bg-white dark:bg-slate-700 shadow-sm"
+        : "px-2.5 py-1 rounded-lg text-slate-500";
+    }
+
+    function renderStudioView() {
+      selectStudioForm(state.studioSelectedForm);
+      setStudioMode(state.studioGenMode || "ai");
+      loadSavedGeminiSettingsIntoUi();
+    }
+
+    function getSavedGeminiKey() {
+      if (state.role !== "teacher") return "";
+      try {
+        return (localStorage.getItem(STORAGE_KEYS.GEMINI_KEY) || "").trim();
+      } catch (e) {
+        return "";
+      }
+    }
+
+    function getSavedGeminiModel() {
+      try {
+        return localStorage.getItem(STORAGE_KEYS.GEMINI_MODEL) || "gemini-3.8-flash";
+      } catch (e) {
+        return "gemini-3.8-flash";
+      }
+    }
+
+    function loadSavedGeminiSettingsIntoUi() {
+      const keyInp = document.getElementById("geminiApiKeyInput");
+      const modelSel = document.getElementById("geminiModelSelect");
+      const badge = document.getElementById("geminiConnectionBadge");
+      const savedKey = getSavedGeminiKey();
+      const savedModel = getSavedGeminiModel();
+
+      if (keyInp && savedKey) keyInp.value = savedKey;
+      if (modelSel) modelSel.value = savedModel;
+      if (badge) {
+        if (savedKey) {
+          badge.className = "px-2.5 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/50 text-emerald-300 text-[10px] font-extrabold";
+          badge.textContent = `Gemini Ready (${savedModel})`;
+        } else {
+          badge.className = "px-2.5 py-0.5 rounded-full bg-amber-500/20 border border-amber-400/40 text-amber-300 text-[10px] font-extrabold";
+          badge.textContent = "Offline Fallback Ready";
+        }
+      }
+    }
+
+    async function saveAndTestGeminiKey() {
+      if (state.role !== "teacher") return;
+      const keyInp = document.getElementById("geminiApiKeyInput");
+      const modelSel = document.getElementById("geminiModelSelect");
+      const badge = document.getElementById("geminiConnectionBadge");
+      const key = (keyInp?.value || "").trim();
+      const model = modelSel?.value || "gemini-3.8-flash";
+
+      if (!key) {
+        showToast("Please paste your Google Gemini API key first.", "error");
+        return;
+      }
+
+      if (badge) badge.textContent = "Testing Key...";
+      try {
+        const res = await fetch(
+          `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(key)}`,
+          {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              contents: [{ parts: [{ text: "Reply with the single word: OK" }] }],
+              generationConfig: { maxOutputTokens: 8 }
+            })
+          }
+        );
+        if (!res.ok) {
+          const errData = await res.json().catch(() => ({}));
+          throw new Error(errData?.error?.message || `HTTP ${res.status}`);
+        }
+        localStorage.setItem(STORAGE_KEYS.GEMINI_KEY, key);
+        localStorage.setItem(STORAGE_KEYS.GEMINI_MODEL, model);
+        loadSavedGeminiSettingsIntoUi();
+        showToast(`Google Gemini API connected (${model})! Unlimited AI generation active.`, "success");
+      } catch (err) {
+        if (badge) {
+          badge.className = "px-2.5 py-0.5 rounded-full bg-rose-500/20 border border-rose-400/50 text-rose-300 text-[10px] font-extrabold";
+          badge.textContent = "Key Verification Failed";
+        }
+        showToast(`Gemini API check failed: ${err.message}`, "error");
+      }
+    }
+
+    function clearGeminiApiKey() {
+      localStorage.removeItem(STORAGE_KEYS.GEMINI_KEY);
+      const keyInp = document.getElementById("geminiApiKeyInput");
+      if (keyInp) keyInp.value = "";
+      loadSavedGeminiSettingsIntoUi();
+      showToast("Removed saved Gemini API key.", "info");
+    }
+
+    function handleStudioNotesFileUpload(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        const box = document.getElementById("studioCustomNotesInput");
+        if (box) box.value = String(e.target?.result || "").slice(0, 12000);
+        showToast(`Loaded "${file.name}" into Lesson Notes.`, "success");
+      };
+      reader.readAsText(file);
+    }
+
+    async function callGeminiBiologyGenerator(info, count, bloom, language, customPrompt, customNotes, depth) {
+      const apiKey = getSavedGeminiKey();
+      const model = getSavedGeminiModel();
+      if (!apiKey) return null;
+
+      const availableBaas = Object.keys(MACAO_BAA_CATALOG).join(", ");
+      const unitBaas = info.unit.baa.join(", ");
+
+      let contextInstruction = "";
+      if (state.studioGenMode === "ai" && customPrompt) {
+        contextInstruction = `Teacher Custom Prompt: "${customPrompt}". Align where relevant to ${info.formName} (${info.unit.title}).`;
+      } else if (state.studioGenMode === "notes" && customNotes) {
+        contextInstruction = `Synthesize questions directly from these uploaded teacher lesson notes:\n"""\n${customNotes.slice(0, 8000)}\n"""\nRelate to ${info.formName} (${info.unit.title}).`;
+      } else {
+        contextInstruction = `Generate ${depth} questions strictly aligned with Macao Sam Yuk School 2026–2027 Teaching Plan:\n- Form: ${info.formName} (${info.book})\n- Unit: ${info.unit.weeks} (${info.unit.dates}) — ${info.unit.title}\n- Topics: ${info.unit.topics}\n- Objectives: ${info.unit.objectives}\n- Preferred Macao BAA Codes: ${unitBaas}`;
+      }
+
+      const systemPrompt = `You are an expert Secondary Biology assessment author for Macao Sam Yuk School (Secondary English Section), aligned with Macao DSEDJ Basic Academic Attainments (BAA Dispatch No. 52/2024), Cambridge IGCSE, and HKDSE Biology.
+Generate exactly ${count} rigorous multiple-choice questions.
+Target Cognitive Level: ${bloom}.
+Output Language: ${language}.
+${contextInstruction}
+
+Return ONLY a valid JSON array of ${count} objects. Each object must have:
+- "stem": string (clear, exam-grade question prompt; include data/experimental scenarios for L3–L6)
+- "options": array of exactly 4 distinct plausible strings (do NOT prefix with A/B/C/D)
+- "answer": integer 0, 1, 2, or 3 indicating the index of the single best option
+- "explanation": string (concise step-by-step biological rationale referencing the exact Macao BAA standard)
+- "difficulty": string (e.g. "Bloom L4 • DSE Level 4–5")
+- "baa": string (one valid code from: ${availableBaas})`;
+
+      const res = await fetch(
+        `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`,
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            contents: [{ parts: [{ text: systemPrompt }] }],
+            generationConfig: {
+              temperature: 0.65,
+              responseMimeType: "application/json"
+            }
+          })
+        }
+      );
+
+      if (!res.ok) {
+        const errBody = await res.json().catch(() => ({}));
+        throw new Error(errBody?.error?.message || `Gemini HTTP ${res.status}`);
+      }
+
+      const data = await res.json();
+      const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text || "";
+      const cleaned = rawText.replace(/^```json\s*/i, "").replace(/```\s*$/i, "").trim();
+      const parsed = JSON.parse(cleaned);
+      if (!Array.isArray(parsed) || parsed.length === 0) {
+        throw new Error("Gemini returned an empty question array.");
+      }
+
+      return parsed.map((item, idx) => {
+        const opts = Array.isArray(item.options) && item.options.length === 4
+          ? item.options.map(o => String(o))
+          : ["Option A", "Option B", "Option C", "Option D"];
+        const ansIdx = Number.isInteger(item.answer) && item.answer >= 0 && item.answer <= 3 ? item.answer : 0;
+        const newId = `Q-${info.formName.replace("Form ", "")}-AI-${Date.now()}-${idx + 1}`;
+        return {
+          id: newId,
+          form: info.formName,
+          unitId: info.unit.id,
+          type: state.studioGenMode === "ai" ? "Gemini AI Custom" : state.studioGenMode === "notes" ? "Gemini AI Notes" : `Gemini AI (${depth})`,
+          difficulty: String(item.difficulty || bloom),
+          domain: info.unit.domain,
+          stem: String(item.stem || "Biology Question"),
+          options: opts,
+          _ek: SecurityVault.sealAnswer(newId, ansIdx),
+          explanation: String(item.explanation || `Aligned with ${info.unit.title} and Macao BAA ${item.baa || unitBaas}.`)
+        };
+      });
+    }
+
+    async function generateAlignedQuestions() {
+      const info = findUnitById(state.studioSelectedUnitId);
+      if (!info) return;
+      const count = Number(document.getElementById("studioQuestionCountSelect").value || 5);
+      const depth = document.getElementById("studioDepthSelect")?.value || "Core";
+      const bloom = document.getElementById("studioBloomSelect")?.value || "Mixed (L2–L5)";
+      const language = document.getElementById("studioLanguageSelect")?.value || "English (MSY Secondary English Section)";
+      const customPrompt = (document.getElementById("studioCustomAiPromptInput")?.value || "").trim();
+      const customNotes = (document.getElementById("studioCustomNotesInput")?.value || "").trim();
+      const genBtn = document.getElementById("generateAlignedBtn");
+
+      if (genBtn) {
+        genBtn.disabled = true;
+        genBtn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> <span>Generating...</span>`;
+      }
+
+      let generated = [];
+      let usedGemini = false;
+
+      try {
+        if (getSavedGeminiKey()) {
+          generated = await callGeminiBiologyGenerator(info, count, bloom, language, customPrompt, customNotes, depth);
+          usedGemini = true;
+        }
+      } catch (err) {
+        showToast(`Gemini API fallback triggered: ${err.message}`, "error");
+      }
+
+      if (!usedGemini || !generated || generated.length === 0) {
+        const topicParts = info.unit.topics.split(",").map(s => s.trim()).filter(Boolean);
+        generated = [];
+        for (let i = 0; i < count; i++) {
+          const focusTopic = topicParts[i % topicParts.length] || info.unit.title;
+          const primaryBaa = info.unit.baa[i % info.unit.baa.length] || "A-1";
+          const baaDesc = MACAO_BAA_CATALOG[primaryBaa]?.desc || info.unit.objectives;
+
+          const stem = state.studioGenMode === "ai" && customPrompt
+            ? `[Custom Topic • ${info.formName}] Regarding "${customPrompt.slice(0, 80)}" in the context of ${info.unit.title}, which deduction aligns with Macao BAA ${primaryBaa}?`
+            : state.studioGenMode === "notes" && customNotes
+              ? `[Notes Synthesis • ${info.formName}] Based on the lesson notes ("${customNotes.slice(0, 75)}...") and ${info.unit.title}, which conclusion aligns with Macao BAA ${primaryBaa}?`
+              : `[${depth} • ${info.unit.weeks}] In ${info.unit.title}, when investigating "${focusTopic}", which statement accurately reflects the underlying biological mechanism?`;
+
+          const rawOptions = [
+            `${info.unit.objectives} (Aligned with Macao BAA ${primaryBaa}).`,
+            `The process operates independently of cellular energy (ATP), enzymes, or concentration gradients.`,
+            `Structural adaptations in ${focusTopic} prevent any exchange of matter or genetic information.`,
+            `Environmental selection pressures and homeostatic feedback loops have no measurable effect on ${focusTopic}.`
+          ];
+
+          const correctPos = Math.floor(Math.random() * 4);
+          const shuffledOptions = [...rawOptions];
+          [shuffledOptions[0], shuffledOptions[correctPos]] = [shuffledOptions[correctPos], shuffledOptions[0]];
+
+          const newId = `Q-${info.formName.replace("Form ", "")}-${Date.now()}-${i + 1}`;
+          generated.push({
+            id: newId,
+            form: info.formName,
+            unitId: info.unit.id,
+            type: state.studioGenMode === "notes" ? "Notes BAA Synthesis" : depth,
+            difficulty: bloom,
+            domain: info.unit.domain,
+            stem,
+            options: shuffledOptions,
+            _ek: SecurityVault.sealAnswer(newId, correctPos),
+            explanation: `Aligned with ${info.formName} (${info.unit.weeks}: ${info.unit.title}) and Macao BAA ${primaryBaa}: ${baaDesc}`
+          });
+        }
+      }
+
+      generated.forEach(item => state.questions.unshift(item));
+      savePersistedState();
+      populateArenaDropdowns();
+      applyArenaFilters();
+      renderArchiveList();
+      renderDashboardAndMatrix();
+
+      if (genBtn) {
+        genBtn.disabled = false;
+        genBtn.innerHTML = `<i class="fa-solid fa-wand-magic-sparkles"></i> <span>Generate with Gemini AI</span>`;
+      }
+
+      document.getElementById("studioRecentGenCount").textContent = `${generated.length} generated (${usedGemini ? "Gemini AI" : "Offline Engine"})`;
+      document.getElementById("studioGeneratedPreviewList").innerHTML = generated.map(g => `
+        <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-xs space-y-1">
+          <div class="flex items-center justify-between">
+            <span class="font-extrabold text-emerald-700 dark:text-emerald-400">${g.id} • ${g.form} • ${g.type}</span>
+            <div class="flex gap-1">${getUnitBaaList(g.unitId).map(c => renderBaaPillHtml(c)).join("")}</div>
+          </div>
+          <p class="font-medium text-slate-800 dark:text-slate-200">${g.stem}</p>
+        </div>
+      `).join("");
+
+      showToast(
+        usedGemini
+          ? `✨ Generated ${generated.length} Gemini AI questions & sealed answer keys!`
+          : `Generated ${generated.length} offline BAA-linked questions (add Gemini key above for AI generation).`,
+        "success"
+      );
     }
 
     function renderStudioView() {
@@ -3294,9 +3978,12 @@
 
       const qrBox = document.getElementById("teacherStudentQrBox");
       if (qrBox && !qrBox.innerHTML.trim()) {
-        const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=96x96&data=${encodeURIComponent(LIVE_APP_URL)}`;
+        const shareUrl = getStudentShareUrl();
+        const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=96x96&data=${encodeURIComponent(shareUrl)}`;
         qrBox.innerHTML = `<img src="${qrUrl}" alt="Student Browser QR" class="w-20 h-20 rounded" onerror="this.outerHTML='<div class=\\'w-20 h-20 flex items-center justify-center bg-slate-100 text-slate-700 text-[10px] font-bold text-center p-1\\'>Scan / Open URL</div>'" />`;
       }
+      updateCloudStatusIndicators();
+    }
     }
 
     function toggleStrictNameLoginSetting() {
@@ -3389,6 +4076,7 @@
       updateArchiveCountBadge();
       populateLoginClassDropdown();
       syncTaskAssignUnitDropdown();
+      startCloudSyncLoop();
     });
   </script>
 </body>
