@@ -56,8 +56,8 @@
         -24deg,
         transparent,
         transparent 68px,
-        rgba(15, 35, 71, 0.03) 68px,
-        rgba(15, 35, 71, 0.03) 70px
+        rgba(15, 35, 71, 0.035) 68px,
+        rgba(15, 35, 71, 0.035) 70px
       );
     }
     ::-webkit-scrollbar {
@@ -142,7 +142,7 @@
               <i class="fa-solid fa-mobile-screen mr-1"></i> Student Game Portal
             </span>
             <span class="px-2.5 py-1 rounded-full bg-amber-50 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300 border border-amber-200 dark:border-amber-800 text-[10px] font-bold">
-              Mobile Browser Game Access Only • No App Installation Required or Permitted
+              Mobile Browser Game Access Only • No App Install Permitted
             </span>
           </div>
           <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white">
@@ -189,7 +189,7 @@
         </div>
       </div>
 
-      <!-- Right 5 Cols: Teacher Command Center Login -->
+      <!-- Right 5 Cols: Teacher Command Center Login (5-Char: 3 Digits + 2 Letters, No Phone Number) -->
       <div class="lg:col-span-5 bg-msyNavy text-white rounded-3xl border border-blue-900 p-6 sm:p-7 shadow-lg flex flex-col justify-between space-y-5">
         <div class="space-y-3">
           <span class="inline-block px-3 py-1 rounded-full bg-amber-500/20 border border-amber-400/40 text-amber-300 text-[11px] font-extrabold uppercase tracking-wider">
@@ -201,45 +201,29 @@
           </p>
         </div>
 
-        <!-- VIEW A: FIRST-TIME TEACHER PASSCODE SETUP (SHOWN IF NO CUSTOM PASSCODE SET YET) -->
+        <!-- VIEW A: FIRST-TIME TEACHER PASSCODE SETUP (3 DIGITS + 2 LETTERS) -->
         <div id="teacherFirstSetupBox" class="hidden space-y-3 bg-blue-950/60 border border-amber-400/40 rounded-2xl p-4">
           <div class="flex items-center justify-between">
             <span class="text-xs font-extrabold uppercase tracking-wider text-amber-300">
-              <i class="fa-solid fa-sparkles mr-1"></i> First-Time Teacher Setup
+              <i class="fa-solid fa-sparkles mr-1"></i> Create Your Teacher Passcode
             </span>
             <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300">SHA-256 Sealed</span>
           </div>
-          <p class="text-[11px] text-blue-200">
-            Choose an easy-to-remember passcode (4+ characters) or generate one from your mobile number for instant recovery.
+          <p class="text-[11px] text-blue-200 leading-relaxed">
+            Set a simple <strong>5-character passcode</strong> made of <strong>3 digits (0–9) + 2 letters (A–Z)</strong> in any order (for example: <code class="font-mono text-amber-300">123AB</code> or <code class="font-mono text-amber-300">MS402</code>).
           </p>
-
-          <div>
-            <label for="setupMobileNumber" class="block text-[10px] font-bold uppercase tracking-wider text-blue-200 mb-1">
-              1. Your Mobile Number (For Passcode Generation & Recovery)
-            </label>
-            <div class="flex gap-1.5">
-              <select id="setupMobilePrefix" class="rounded-xl border border-blue-700 bg-blue-950 px-2.5 py-2.5 text-xs font-bold text-white outline-none">
-                <option value="+853" selected>+853 (MO)</option>
-                <option value="+852">+852 (HK)</option>
-                <option value="+86">+86 (CN)</option>
-                <option value="+63">+63 (PH)</option>
-                <option value="">Other</option>
-              </select>
-              <input id="setupMobileNumber" type="tel" placeholder="e.g. 66123456" class="flex-1 rounded-xl border border-blue-700 bg-blue-950/90 px-3 py-2.5 text-xs font-mono text-white placeholder-blue-400 focus:border-amber-400 outline-none" />
-            </div>
-          </div>
 
           <div>
             <div class="flex items-center justify-between mb-1">
               <label for="setupCustomPasscode" class="text-[10px] font-bold uppercase tracking-wider text-blue-200">
-                2. Create Your Teacher Passcode
+                5-Char Passcode (3 Digits + 2 Letters)
               </label>
-              <button type="button" onclick="generatePasscodeFromSetupMobile()" class="text-[11px] font-extrabold text-amber-300 hover:text-amber-200 underline">
-                <i class="fa-solid fa-wand-magic-sparkles mr-0.5"></i> Generate from Mobile
+              <button type="button" onclick="fillRandomPasscode('setupCustomPasscode')" class="text-[11px] font-extrabold text-amber-300 hover:text-amber-200 underline">
+                <i class="fa-solid fa-wand-magic-sparkles mr-0.5"></i> Generate (3 Digits + 2 Letters)
               </button>
             </div>
             <div class="relative">
-              <input id="setupCustomPasscode" type="password" onkeydown="if(event.key==='Enter') completeFirstTimeTeacherSetup()" placeholder="Enter your chosen passcode" class="w-full rounded-xl border border-blue-700 bg-blue-950/90 pl-3.5 pr-10 py-2.5 text-sm font-mono text-white placeholder-blue-400 focus:border-amber-400 outline-none" />
+              <input id="setupCustomPasscode" type="password" maxlength="5" onkeydown="if(event.key==='Enter') completeFirstTimeTeacherSetup()" placeholder="e.g. 123AB" class="w-full rounded-xl border border-blue-700 bg-blue-950/90 pl-3.5 pr-10 py-2.5 text-sm font-mono uppercase tracking-widest text-white placeholder-blue-400 focus:border-amber-400 outline-none" />
               <button type="button" onclick="togglePasswordVisibility('setupCustomPasscode', this)" class="absolute right-3 top-1/2 -translate-y-1/2 text-blue-300 hover:text-white text-xs" title="Show/Hide Passcode">
                 <i class="fa-solid fa-eye"></i>
               </button>
@@ -255,14 +239,12 @@
         <div id="teacherStandardLoginBox" class="space-y-3">
           <div class="flex items-center justify-between">
             <label for="loginTeacherPin" class="block text-xs font-bold uppercase tracking-wider text-blue-200">
-              Teacher Passcode (SHA-256 Protected)
+              Teacher Passcode (3 Digits + 2 Letters)
             </label>
-            <button type="button" onclick="toggleTeacherRecoveryView(true)" class="text-[11px] font-bold text-amber-300 hover:text-amber-200 underline">
-              Forgot Passcode?
-            </button>
+            <span class="text-[10px] font-mono text-amber-300">5 Characters</span>
           </div>
           <div class="relative">
-            <input id="loginTeacherPin" type="password" onkeydown="if(event.key==='Enter') loginAsTeacher()" placeholder="Enter Your Teacher Passcode" class="w-full rounded-2xl border border-blue-700 bg-blue-950/80 pl-4 pr-11 py-3 text-sm font-mono text-white placeholder-blue-400 focus:border-amber-400 outline-none" />
+            <input id="loginTeacherPin" type="password" maxlength="5" onkeydown="if(event.key==='Enter') loginAsTeacher()" placeholder="Enter 5-Char Passcode" class="w-full rounded-2xl border border-blue-700 bg-blue-950/80 pl-4 pr-11 py-3 text-sm font-mono uppercase tracking-widest text-white placeholder-blue-400 focus:border-amber-400 outline-none" />
             <button type="button" onclick="togglePasswordVisibility('loginTeacherPin', this)" class="absolute right-3.5 top-1/2 -translate-y-1/2 text-blue-300 hover:text-white text-xs" title="Show/Hide Passcode">
               <i class="fa-solid fa-eye"></i>
             </button>
@@ -272,49 +254,9 @@
           </button>
         </div>
 
-        <!-- VIEW C: MOBILE NUMBER PASSCODE RECOVERY -->
-        <div id="teacherMobileRecoveryBox" class="hidden space-y-3 bg-blue-950/70 border border-amber-400/50 rounded-2xl p-4">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-extrabold uppercase tracking-wider text-amber-300">
-              <i class="fa-solid fa-mobile-screen-button mr-1"></i> Recover via Registered Mobile
-            </span>
-            <button type="button" onclick="toggleTeacherRecoveryView(false)" class="text-[11px] font-bold text-blue-300 hover:text-white">
-              Back to Login
-            </button>
-          </div>
-          <p class="text-[11px] text-blue-200">
-            Enter the mobile number linked to your Teacher Vault to set a new passcode or generate one automatically.
-          </p>
-          <div class="flex gap-1.5">
-            <select id="recoverMobilePrefix" class="rounded-xl border border-blue-700 bg-blue-950 px-2.5 py-2 text-xs font-bold text-white outline-none">
-              <option value="+853" selected>+853 (MO)</option>
-              <option value="+852">+852 (HK)</option>
-              <option value="+86">+86 (CN)</option>
-              <option value="+63">+63 (PH)</option>
-              <option value="">Other</option>
-            </select>
-            <input id="recoverMobileNumber" type="tel" placeholder="Registered mobile number" class="flex-1 rounded-xl border border-blue-700 bg-blue-950/90 px-3 py-2 text-xs font-mono text-white placeholder-blue-400 focus:border-amber-400 outline-none" />
-          </div>
-          <div class="flex items-center justify-between">
-            <span class="text-[10px] font-bold uppercase text-blue-200">New Passcode</span>
-            <button type="button" onclick="generatePasscodeFromRecoveryMobile()" class="text-[11px] font-extrabold text-amber-300 hover:text-amber-200 underline">
-              <i class="fa-solid fa-wand-magic-sparkles mr-0.5"></i> Generate from Mobile
-            </button>
-          </div>
-          <div class="relative">
-            <input id="recoverNewPasscode" type="password" onkeydown="if(event.key==='Enter') recoverTeacherPasscodeViaMobile()" placeholder="Enter or generate new passcode" class="w-full rounded-xl border border-blue-700 bg-blue-950/90 pl-3.5 pr-10 py-2.5 text-xs font-mono text-white placeholder-blue-400 focus:border-amber-400 outline-none" />
-            <button type="button" onclick="togglePasswordVisibility('recoverNewPasscode', this)" class="absolute right-3 top-1/2 -translate-y-1/2 text-blue-300 hover:text-white text-xs" title="Show/Hide Passcode">
-              <i class="fa-solid fa-eye"></i>
-            </button>
-          </div>
-          <button onclick="recoverTeacherPasscodeViaMobile()" class="w-full py-2.5 px-4 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-extrabold text-xs transition flex items-center justify-center gap-1.5">
-            <i class="fa-solid fa-key"></i> Reset Passcode & Unlock
-          </button>
-        </div>
-
         <div class="p-3.5 rounded-2xl bg-blue-950/70 border border-blue-800/80 text-[11px] text-blue-200 space-y-1">
           <div class="font-bold text-amber-300"><i class="fa-solid fa-lock mr-1"></i> SecurityVault & IntegritySentinel</div>
-          <p>Zero plaintext passcodes or phone numbers in source code • Encrypted answer keys • Real-time student AI-lookup & screenshot detection.</p>
+          <p>Zero plaintext passcodes in source code • 4-attempt lockout • Encrypted answer keys • Real-time student AI-lookup & screenshot detection.</p>
         </div>
       </div>
     </main>
@@ -377,7 +319,7 @@
         </button>
         <button onclick="switchTab('archive')" data-tab="archive" class="nav-tab-btn px-3.5 py-2 rounded-xl text-xs font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 whitespace-nowrap transition">
           <i class="fa-solid fa-box-archive mr-1.5"></i> Saved Biology Question Archive
-          <span id="navArchiveCount" class="ml-1 px-1.5 py-0.2 rounded-full bg-slate-200 dark:bg-slate-700 text-[10px]">18</span>
+          <span id="navArchiveCount" class="ml-1 px-1.5 py-0.2 rounded-full bg-slate-200 dark:bg-slate-700 text-[10px]">19</span>
         </button>
         <button onclick="switchTab('dashboard')" data-tab="dashboard" class="nav-tab-btn px-3.5 py-2 rounded-xl text-xs font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 whitespace-nowrap transition">
           <i class="fa-solid fa-shield-virus mr-1.5"></i> Teacher Dashboard, BAA Map & AI Proctor
@@ -536,10 +478,10 @@
           </p>
           <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-left space-y-2.5">
             <label class="block text-xs font-bold text-slate-700 dark:text-slate-200">
-              <i class="fa-solid fa-key text-amber-500 mr-1"></i> Teacher Proctor Override Passcode
+              <i class="fa-solid fa-key text-amber-500 mr-1"></i> Teacher Proctor Override Passcode (5-Char)
             </label>
             <div class="flex gap-2">
-              <input id="proctorUnlockInput" type="password" placeholder="Teacher Passcode" class="flex-1 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2 text-xs font-mono" />
+              <input id="proctorUnlockInput" type="password" maxlength="5" placeholder="5-Char Passcode" class="flex-1 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2 text-xs font-mono uppercase tracking-widest" />
               <button onclick="teacherUnlockCurrentStudentSession()" class="px-4 py-2 rounded-xl bg-msyNavy hover:bg-blue-950 text-white text-xs font-bold transition">
                 Unlock Student
               </button>
@@ -593,7 +535,7 @@
                 <i class="fa-solid fa-chevron-left"></i>
               </button>
               <span id="arenaIndexDisplay" class="px-2.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-extrabold text-center flex-1">
-                1 / 18
+                1 / 19
               </span>
               <button onclick="nextArenaQuestion()" class="p-2 rounded-xl border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs font-bold" title="Next">
                 <i class="fa-solid fa-chevron-right"></i>
@@ -1003,41 +945,59 @@
               <button onclick="importBulkRoster(true)" class="py-2 px-3 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold transition">
                 <i class="fa-solid fa-arrows-rotate mr-1"></i> Replace Roster
               </button>
-            <!-- Teacher Passcode & Mobile Recovery Vault Settings -->
+            </div>
+
+            <!-- Add Single Student Row -->
+            <div class="pt-3 border-t border-slate-200 dark:border-slate-800 space-y-2">
+              <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500">Quick Add / Update Single Student</h4>
+              <div class="grid grid-cols-12 gap-2">
+                <select id="addStudentClass" class="col-span-4 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-2.5 py-2 text-xs font-bold">
+                  <option value="Form 4C">Form 4C</option>
+                  <option value="Form 5A">Form 5A</option>
+                  <option value="Form 6A">Form 6A</option>
+                </select>
+                <input id="addStudentNum" type="number" min="1" max="60" placeholder="No." class="col-span-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-2.5 py-2 text-xs font-mono" />
+                <input id="addStudentName" type="text" placeholder="Student Full Name" class="col-span-5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-2.5 py-2 text-xs" />
+              </div>
+              <button onclick="addSingleStudentToRoster()" class="w-full py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold transition">
+                Save Student Entry
+              </button>
+            </div>
+
+            <!-- Login Verification Mode Toggle -->
+            <div class="pt-3 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between gap-2">
+              <div>
+                <div class="text-xs font-bold">Strict Typed Name Verification</div>
+                <div class="text-[11px] text-slate-500">Require students to type their full name in addition to Class & Seat No.</div>
+              </div>
+              <input id="toggleStrictLoginMode" type="checkbox" onchange="toggleStrictNameLoginSetting()" class="w-4 h-4 accent-emerald-600 rounded" />
+            </div>
+
+            <!-- Teacher Passcode Vault Settings (3 Digits + 2 Letters, No Phone Number) -->
             <div class="pt-3 border-t border-slate-200 dark:border-slate-800 space-y-2.5">
               <div class="flex items-center justify-between">
                 <h4 class="text-xs font-bold uppercase tracking-wider text-amber-700 dark:text-amber-400">
-                  <i class="fa-solid fa-shield-halved mr-1"></i> Teacher Passcode & Mobile Recovery
+                  <i class="fa-solid fa-shield-halved mr-1"></i> Teacher Passcode Settings
                 </h4>
-                <span id="teacherMobileLinkedBadge" class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300 text-[10px] font-bold">
-                  Mobile Recovery Active
+                <span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300 text-[10px] font-bold">
+                  3 Digits + 2 Letters
                 </span>
               </div>
               <p class="text-[11px] text-slate-500 dark:text-slate-400">
-                Set your own custom passcode or generate a memorable <code class="font-mono font-bold">MSY-XXXX</code> passcode directly from your mobile number. Only SHA-256 hashes are saved.
+                Set or generate a <strong>5-character passcode</strong> containing <strong>3 digits (0–9) + 2 letters (A–Z)</strong> in any order (e.g., <code class="font-mono font-bold">123AB</code>). Stored as a one-way SHA-256 hash.
               </p>
-              <div class="flex gap-1.5">
-                <select id="settingsMobilePrefix" class="rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-2.5 py-2 text-xs font-bold">
-                  <option value="+853" selected>+853 (MO)</option>
-                  <option value="+852">+852 (HK)</option>
-                  <option value="+86">+86 (CN)</option>
-                  <option value="+63">+63 (PH)</option>
-                  <option value="">Other</option>
-                </select>
-                <input id="settingsMobileNumber" type="tel" placeholder="Your mobile number (e.g. 66123456)" class="flex-1 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-xs font-mono" />
-                <button type="button" onclick="generatePasscodeFromSettingsMobile()" class="px-3 py-2 rounded-xl bg-msyNavy hover:bg-blue-950 text-white text-xs font-bold whitespace-nowrap transition" title="Generate a clean MSY passcode from your mobile number">
-                  <i class="fa-solid fa-wand-magic-sparkles mr-1"></i> Generate
-                </button>
-              </div>
               <div class="flex gap-2">
                 <div class="relative flex-1">
-                  <input id="newTeacherPasscodeInput" type="password" placeholder="Your custom passcode (min 4 chars)" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 pl-3 pr-9 py-2 text-xs font-mono" />
+                  <input id="newTeacherPasscodeInput" type="password" maxlength="5" placeholder="e.g. 123AB" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 pl-3 pr-9 py-2 text-xs font-mono uppercase tracking-widest" />
                   <button type="button" onclick="togglePasswordVisibility('newTeacherPasscodeInput', this)" class="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 dark:hover:text-white text-xs">
                     <i class="fa-solid fa-eye"></i>
                   </button>
                 </div>
-                <button onclick="updateTeacherPasscodeAndMobileFromUi()" class="px-3.5 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold transition whitespace-nowrap">
-                  Save Settings
+                <button type="button" onclick="fillRandomPasscode('newTeacherPasscodeInput')" class="px-3 py-2 rounded-xl bg-msyNavy hover:bg-blue-950 text-white text-xs font-bold whitespace-nowrap transition" title="Generate random 3-digit + 2-letter passcode">
+                  <i class="fa-solid fa-wand-magic-sparkles mr-1"></i> Generate
+                </button>
+                <button onclick="updateTeacherPasscodeFromUi()" class="px-3.5 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold transition whitespace-nowrap">
+                  Save
                 </button>
               </div>
             </div>
@@ -1171,32 +1131,49 @@
     }
 
     /*************************************************************************
-     * 1. CRYPTOGRAPHIC SECURITY VAULT (TEACHER PASSCODE + OBFUSCATED KEYS)
+     * 1. CRYPTOGRAPHIC SECURITY VAULT (3 DIGITS + 2 LETTERS PASSCODE + KEYS)
      *************************************************************************/
     const SecurityVault = (() => {
       const SALT = "MSY_MACAO_BAA_52_2024_VAULT_";
-      const HASH_STORAGE_KEY = "msy_bio_teacher_hash_v2026";
-      const MOBILE_HASH_STORAGE_KEY = "msy_bio_teacher_mobile_hash_v2026";
+      const HASH_STORAGE_KEY = "msy_bio_teacher_hash_5char_v2026";
       const XOR_KEY = 0x5A;
 
       let failedAttempts = 0;
       let lockoutUntil = 0;
-      let defaultHashCache = null;
       const encodedAnswers = new Map();
 
-      function normalizeMobile(prefix, rawNumber) {
-        const cleanPrefix = String(prefix || "").replace(/[^\d+]/g, "");
-        const cleanDigits = String(rawNumber || "").replace(/\D/g, "");
-        if (!cleanDigits) return "";
-        return cleanPrefix + cleanDigits;
+      function normalizePasscode(raw) {
+        return String(raw || "").trim().toUpperCase();
+      }
+
+      // Strictly 5 characters total: 3 digits (0-9) and 2 English letters (A-Z) in any order
+      function isValidFiveCharFormat(raw) {
+        const clean = normalizePasscode(raw);
+        if (!/^[A-Z0-9]{5}$/.test(clean)) return false;
+        const digitCount = (clean.match(/\d/g) || []).length;
+        const letterCount = (clean.match(/[A-Z]/g) || []).length;
+        return digitCount === 3 && letterCount === 2;
+      }
+
+      function generateRandomFiveCharPasscode() {
+        const digits = "0123456789";
+        const letters = "ABCDEFGHJKLMNPQRSTUVWXYZ"; // Avoids ambiguous I/O
+        const chars = [
+          digits[Math.floor(Math.random() * digits.length)],
+          digits[Math.floor(Math.random() * digits.length)],
+          digits[Math.floor(Math.random() * digits.length)],
+          letters[Math.floor(Math.random() * letters.length)],
+          letters[Math.floor(Math.random() * letters.length)]
+        ];
+        for (let i = chars.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [chars[i], chars[j]] = [chars[j], chars[i]];
+        }
+        return chars.join("");
       }
 
       function hasCustomPasscode() {
         return Boolean(localStorage.getItem(HASH_STORAGE_KEY));
-      }
-
-      function hasLinkedMobile() {
-        return Boolean(localStorage.getItem(MOBILE_HASH_STORAGE_KEY));
       }
 
       function fallbackDigest(str) {
@@ -1212,7 +1189,7 @@
       }
 
       async function computeDigest(text) {
-        const payload = SALT + text;
+        const payload = SALT + normalizePasscode(text);
         try {
           if (window.crypto && window.crypto.subtle) {
             const data = new TextEncoder().encode(payload);
@@ -1222,16 +1199,9 @@
               .join("");
           }
         } catch (err) {
-          // Fallback for non-HTTPS file contexts
+          // Fallback for non-HTTPS local file contexts
         }
         return fallbackDigest(payload);
-      }
-
-      async function getDefaultHash() {
-        if (!defaultHashCache) {
-          defaultHashCache = await computeDigest("2026");
-        }
-        return defaultHashCache;
       }
 
       async function verifyPasscode(candidate) {
@@ -1243,8 +1213,11 @@
             remainingSeconds: Math.ceil((lockoutUntil - now) / 1000)
           };
         }
-        const storedHash = localStorage.getItem(HASH_STORAGE_KEY) || (await getDefaultHash());
-        const candidateHash = await computeDigest(String(candidate || "").trim());
+        const storedHash = localStorage.getItem(HASH_STORAGE_KEY);
+        if (!storedHash) {
+          return { ok: false, locked: false, notSetup: true };
+        }
+        const candidateHash = await computeDigest(candidate);
         if (candidateHash === storedHash) {
           failedAttempts = 0;
           lockoutUntil = 0;
@@ -1260,41 +1233,12 @@
       }
 
       async function setPasscode(newPasscode) {
-        const clean = String(newPasscode || "").trim();
-        if (clean.length < 4) return false;
-        const hash = await computeDigest(clean);
+        if (!isValidFiveCharFormat(newPasscode)) return false;
+        const hash = await computeDigest(newPasscode);
         localStorage.setItem(HASH_STORAGE_KEY, hash);
         failedAttempts = 0;
         lockoutUntil = 0;
         return true;
-      }
-
-      async function setMobileRecovery(prefix, rawNumber) {
-        const normalized = normalizeMobile(prefix, rawNumber);
-        if (normalized.replace(/\D/g, "").length < 6) return false;
-        const mHash = await computeDigest("MOBILE:" + normalized);
-        localStorage.setItem(MOBILE_HASH_STORAGE_KEY, mHash);
-        return true;
-      }
-
-      async function verifyMobileRecovery(prefix, rawNumber) {
-        const storedMobileHash = localStorage.getItem(MOBILE_HASH_STORAGE_KEY);
-        if (!storedMobileHash) {
-          return { ok: false, notConfigured: true };
-        }
-        const normalized = normalizeMobile(prefix, rawNumber);
-        if (!normalized) return { ok: false, notConfigured: false };
-        const candidateHash = await computeDigest("MOBILE:" + normalized);
-        return { ok: candidateHash === storedMobileHash, notConfigured: false };
-      }
-
-      function generatePasscodeFromMobile(prefix, rawNumber) {
-        const normalized = normalizeMobile(prefix, rawNumber);
-        const digits = normalized.replace(/\D/g, "");
-        if (digits.length < 6) return "";
-        const tail4 = digits.slice(-4);
-        const checksum = digits.split("").reduce((acc, d) => acc + Number(d), 0) % 90 + 10;
-        return `MSY-${tail4}-${checksum}`;
       }
 
       function sealAnswer(questionId, answerIndex) {
@@ -1314,13 +1258,11 @@
       }
 
       return Object.freeze({
+        isValidFiveCharFormat,
+        generateRandomFiveCharPasscode,
         hasCustomPasscode,
-        hasLinkedMobile,
         verifyPasscode,
         setPasscode,
-        setMobileRecovery,
-        verifyMobileRecovery,
-        generatePasscodeFromMobile,
         sealAnswer,
         revealAnswer
       });
@@ -2186,7 +2128,7 @@
     }
 
     /*************************************************************************
-     * 7. DYNAMIC ROSTER-DRIVEN PORTAL LOGIN & SESSION MANAGEMENT
+     * 7. DYNAMIC ROSTER-DRIVEN PORTAL LOGIN & 5-CHAR PASSCODE MANAGEMENT
      *************************************************************************/
     function populateLoginClassDropdown() {
       const classSel = document.getElementById("loginStudentClass");
@@ -2266,7 +2208,10 @@
       const pin = (pinInput.value || "").trim();
       const res = await SecurityVault.verifyPasscode(pin);
       if (!res.ok) {
-        if (res.locked) {
+        if (res.notSetup) {
+          syncTeacherLoginGateView();
+          showToast("Please create your 5-character passcode first.", "info");
+        } else if (res.locked) {
           showToast(`Too many failed attempts. Locked for ${res.remainingSeconds}s.`, "error");
         } else {
           showToast(`Invalid Teacher Passcode (${res.attemptsLeft} attempt(s) left before 30s lockout).`, "error");
@@ -2284,21 +2229,11 @@
     function syncTeacherLoginGateView() {
       const setupBox = document.getElementById("teacherFirstSetupBox");
       const loginBox = document.getElementById("teacherStandardLoginBox");
-      const recoveryBox = document.getElementById("teacherMobileRecoveryBox");
-      if (!setupBox || !loginBox || !recoveryBox) return;
+      if (!setupBox || !loginBox) return;
 
       const isConfigured = SecurityVault.hasCustomPasscode();
       setupBox.classList.toggle("hidden", isConfigured);
       loginBox.classList.toggle("hidden", !isConfigured);
-      recoveryBox.classList.add("hidden");
-    }
-
-    function toggleTeacherRecoveryView(showRecovery) {
-      const loginBox = document.getElementById("teacherStandardLoginBox");
-      const recoveryBox = document.getElementById("teacherMobileRecoveryBox");
-      if (!loginBox || !recoveryBox) return;
-      loginBox.classList.toggle("hidden", showRecovery);
-      recoveryBox.classList.toggle("hidden", !showRecovery);
     }
 
     function togglePasswordVisibility(inputId, btnEl) {
@@ -2311,60 +2246,22 @@
       }
     }
 
-    function generatePasscodeFromSetupMobile() {
-      const prefix = document.getElementById("setupMobilePrefix")?.value || "+853";
-      const num = document.getElementById("setupMobileNumber")?.value || "";
-      const generated = SecurityVault.generatePasscodeFromMobile(prefix, num);
-      if (!generated) {
-        showToast("Enter at least 6 digits of your mobile number first.", "error");
-        return;
-      }
-      const passInp = document.getElementById("setupCustomPasscode");
-      passInp.value = generated;
-      passInp.type = "text";
-      showToast(`Generated Passcode: ${generated} — Click Save Passcode below!`, "success");
-    }
-
-    function generatePasscodeFromRecoveryMobile() {
-      const prefix = document.getElementById("recoverMobilePrefix")?.value || "+853";
-      const num = document.getElementById("recoverMobileNumber")?.value || "";
-      const generated = SecurityVault.generatePasscodeFromMobile(prefix, num);
-      if (!generated) {
-        showToast("Enter your registered mobile number first.", "error");
-        return;
-      }
-      const passInp = document.getElementById("recoverNewPasscode");
-      passInp.value = generated;
-      passInp.type = "text";
-      showToast(`Generated New Passcode: ${generated}`, "success");
-    }
-
-    function generatePasscodeFromSettingsMobile() {
-      const prefix = document.getElementById("settingsMobilePrefix")?.value || "+853";
-      const num = document.getElementById("settingsMobileNumber")?.value || "";
-      const generated = SecurityVault.generatePasscodeFromMobile(prefix, num);
-      if (!generated) {
-        showToast("Enter at least 6 digits of your mobile number first.", "error");
-        return;
-      }
-      const passInp = document.getElementById("newTeacherPasscodeInput");
-      passInp.value = generated;
-      passInp.type = "text";
-      showToast(`Generated Passcode: ${generated} — Click Save Settings to apply.`, "success");
+    function fillRandomPasscode(inputId) {
+      const inp = document.getElementById(inputId);
+      if (!inp) return;
+      const code = SecurityVault.generateRandomFiveCharPasscode();
+      inp.value = code;
+      inp.type = "text";
+      showToast(`Generated 5-char passcode: ${code} (3 digits + 2 letters)`, "success");
     }
 
     async function completeFirstTimeTeacherSetup() {
-      const prefix = document.getElementById("setupMobilePrefix")?.value || "+853";
-      const mobileNum = document.getElementById("setupMobileNumber")?.value || "";
-      const passcode = (document.getElementById("setupCustomPasscode")?.value || "").trim();
+      const passInp = document.getElementById("setupCustomPasscode");
+      const passcode = (passInp?.value || "").trim();
 
-      if (passcode.length < 4) {
-        showToast("Please create a passcode with at least 4 characters or digits.", "error");
+      if (!SecurityVault.isValidFiveCharFormat(passcode)) {
+        showToast("Passcode must be exactly 5 characters: 3 digits (0–9) and 2 letters (A–Z), e.g. 123AB.", "error");
         return;
-      }
-
-      if (mobileNum.replace(/\D/g, "").length >= 6) {
-        await SecurityVault.setMobileRecovery(prefix, mobileNum);
       }
 
       const saved = await SecurityVault.setPasscode(passcode);
@@ -2373,91 +2270,138 @@
         return;
       }
 
-      document.getElementById("setupCustomPasscode").value = "";
+      passInp.value = "";
       syncTeacherLoginGateView();
       state.role = "teacher";
       state.previewAsStudent = false;
       state.currentStudent = null;
       enterAppSession();
-      showToast("Your custom Teacher Passcode is saved & SHA-256 sealed!", "success");
+      showToast("Your 5-character Teacher Passcode is saved & SHA-256 sealed!", "success");
     }
 
-    async function recoverTeacherPasscodeViaMobile() {
-      const prefix = document.getElementById("recoverMobilePrefix")?.value || "+853";
-      const mobileNum = document.getElementById("recoverMobileNumber")?.value || "";
-      const newPass = (document.getElementById("recoverNewPasscode")?.value || "").trim();
-
-      const check = await SecurityVault.verifyMobileRecovery(prefix, mobileNum);
-      if (check.notConfigured) {
-        showToast("No mobile number was linked yet. Contact administrator or clear site data to reset.", "error");
-        return;
-      }
-      if (!check.ok) {
-        showToast("Mobile number does not match the registered Teacher Recovery number.", "error");
-        return;
-      }
-      if (newPass.length < 4) {
-        showToast("Enter or generate a new passcode with at least 4 characters.", "error");
-        return;
-      }
-
-      await SecurityVault.setPasscode(newPass);
-      document.getElementById("recoverMobileNumber").value = "";
-      document.getElementById("recoverNewPasscode").value = "";
-      syncTeacherLoginGateView();
-      state.role = "teacher";
-      state.previewAsStudent = false;
-      state.currentStudent = null;
-      enterAppSession();
-      showToast("Passcode reset via mobile number and Teacher Dashboard unlocked!", "success");
-    }
-
-    async function updateTeacherPasscodeAndMobileFromUi() {
+    async function updateTeacherPasscodeFromUi() {
       const inp = document.getElementById("newTeacherPasscodeInput");
       const val = (inp.value || "").trim();
-      const prefix = document.getElementById("settingsMobilePrefix")?.value || "+853";
-      const mobileNum = (document.getElementById("settingsMobileNumber")?.value || "").trim();
-
-      let updatedAny = false;
-      if (mobileNum) {
-        const mobileOk = await SecurityVault.setMobileRecovery(prefix, mobileNum);
-        if (!mobileOk) {
-          showToast("Mobile number must have at least 6 digits.", "error");
-          return;
-        }
-        document.getElementById("settingsMobileNumber").value = "";
-        updatedAny = true;
-      }
-
-      if (val) {
-        const ok = await SecurityVault.setPasscode(val);
-        if (!ok) {
-          showToast("Passcode must be at least 4 characters.", "error");
-          return;
-        }
-        inp.value = "";
-        updatedAny = true;
-      }
-
-      if (!updatedAny) {
-        showToast("Enter a new passcode and/or mobile number to save.", "info");
+      if (!SecurityVault.isValidFiveCharFormat(val)) {
+        showToast("Passcode must be exactly 5 characters: 3 digits (0–9) and 2 letters (A–Z), e.g. 123AB.", "error");
         return;
       }
-
-      updateMobileLinkedBadge();
-      showToast("Teacher Passcode & Mobile Recovery updated (SHA-256 sealed).", "success");
+      const ok = await SecurityVault.setPasscode(val);
+      if (!ok) {
+        showToast("Could not save passcode.", "error");
+        return;
+      }
+      inp.value = "";
+      showToast("Teacher Passcode updated (3 digits + 2 letters, SHA-256 sealed).", "success");
     }
 
-    function updateMobileLinkedBadge() {
-      const badge = document.getElementById("teacherMobileLinkedBadge");
-      if (!badge) return;
-      if (SecurityVault.hasLinkedMobile()) {
-        badge.textContent = "Mobile Recovery Linked";
-        badge.className = "px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300 text-[10px] font-bold";
+    function updateStudentWatermarkOverlay() {
+      const overlay = document.getElementById("studentWatermarkOverlay");
+      if (!overlay) return;
+      if (state.currentStudent && (state.role === "student" || state.previewAsStudent)) {
+        const s = state.currentStudent;
+        const stamp = `MSY • ${s.className} #${String(s.number).padStart(2, "0")} • ${s.name}`;
+        overlay.querySelectorAll(".wm-stamp").forEach(el => {
+          el.textContent = stamp;
+        });
+        overlay.classList.remove("hidden");
       } else {
-        badge.textContent = "Mobile Not Linked Yet";
-        badge.className = "px-2 py-0.5 rounded bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300 text-[10px] font-bold";
+        overlay.classList.add("hidden");
       }
+    }
+
+    function enterAppSession() {
+      document.getElementById("portalLoginScreen").classList.add("hidden");
+      document.getElementById("mainAppShell").classList.remove("hidden");
+
+      const isStudentExperience = state.role === "student" || state.previewAsStudent;
+      const teacherHeader = document.getElementById("teacherTopHeader");
+      const studentHeader = document.getElementById("studentSandboxHeader");
+      const teacherTaskBar = document.getElementById("teacherArenaTaskBar");
+      const arenaControlStrip = document.getElementById("arenaControlStrip");
+      const squadBar = document.getElementById("teacherSquadBattleBar");
+      const exitPreviewBtn = document.getElementById("exitStudentPreviewBtn");
+      const studentLogoutBtn = document.getElementById("studentLogoutBtn");
+      const alertBar = document.getElementById("studentIntegrityAlertBar");
+      const lockOverlay = document.getElementById("studentAutoLockOverlay");
+      const cardBox = document.getElementById("arenaQuestionCardBox");
+
+      if (alertBar) alertBar.classList.add("hidden");
+      if (lockOverlay) lockOverlay.classList.add("hidden");
+
+      if (isStudentExperience) {
+        teacherHeader.classList.add("hidden");
+        studentHeader.classList.remove("hidden");
+        teacherTaskBar.classList.add("hidden");
+        arenaControlStrip.classList.add("hidden");
+        squadBar.classList.add("hidden");
+        if (cardBox && state.role === "student" && !state.previewAsStudent) {
+          cardBox.classList.add("student-shield-active");
+        } else if (cardBox) {
+          cardBox.classList.remove("student-shield-active");
+        }
+
+        if (state.previewAsStudent) {
+          exitPreviewBtn.classList.remove("hidden");
+          studentLogoutBtn.classList.add("hidden");
+          if (!state.currentStudent && state.roster.length > 0) {
+            state.currentStudent = { ...state.roster[state.roster.length - 1] };
+          }
+        } else {
+          exitPreviewBtn.classList.add("hidden");
+          studentLogoutBtn.classList.remove("hidden");
+        }
+
+        const s = state.currentStudent;
+        document.getElementById("studentHeaderIdentity").textContent =
+          `${s.name} • ${s.className} #${String(s.number).padStart(2, "0")}`;
+
+        switchTab("arena");
+        refreshStudentAssignedTask();
+      } else {
+        teacherHeader.classList.remove("hidden");
+        studentHeader.classList.add("hidden");
+        teacherTaskBar.classList.remove("hidden");
+        arenaControlStrip.classList.remove("hidden");
+        squadBar.classList.remove("hidden");
+        if (cardBox) cardBox.classList.remove("student-shield-active");
+        document.getElementById("studentAssignedTaskBanner").classList.add("hidden");
+        document.getElementById("studentWaitingLobby").classList.add("hidden");
+        document.getElementById("arenaMainContainer").classList.remove("hidden");
+        updateStudentWatermarkOverlay();
+
+        populateArenaDropdowns();
+        applyArenaFilters();
+        renderStudioView();
+        renderArchiveList();
+        renderDashboardAndMatrix();
+        renderRosterTable();
+        syncTaskAssignUnitDropdown();
+      }
+    }
+
+    function toggleStudentPreviewMode() {
+      if (state.role !== "teacher") return;
+      state.previewAsStudent = !state.previewAsStudent;
+      if (state.previewAsStudent) {
+        const sample = state.roster.find(r => r.className === "Form 6A") || state.roster[0];
+        state.currentStudent = sample ? { ...sample } : { className: "Form 6A", number: 1, name: "Preview Student" };
+        showToast("Previewing Student Mobile Game Sandbox (Anti-copy lock bypassed in preview).", "info");
+      } else {
+        state.currentStudent = null;
+        showToast("Returned to Teacher Command Center.", "info");
+      }
+      enterAppSession();
+    }
+
+    function logoutSession() {
+      state.role = null;
+      state.previewAsStudent = false;
+      state.currentStudent = null;
+      document.getElementById("mainAppShell").classList.add("hidden");
+      document.getElementById("portalLoginScreen").classList.remove("hidden");
+      syncTeacherLoginGateView();
+      populateLoginClassDropdown();
     }
 
     function switchTab(tabId) {
@@ -2866,7 +2810,7 @@
           <rect x="28" y="25" width="95" height="85" rx="14" fill="rgba(16,185,129,0.14)" stroke="#10b981" stroke-width="2"/>
           <text x="75" y="55" text-anchor="middle" fill="#34d399" font-size="10" font-weight="bold">Chloroplast</text>
           <text x="75" y="72" text-anchor="middle" fill="#cbd5e1" font-size="8">CO₂ + H₂O → Glucose</text>
-          <path d="M128 55 L152 55" stroke="#fbbf24" stroke-width="2.5" marker-end="url(#arrow)"/>
+          <path d="M128 55 L152 55" stroke="#fbbf24" stroke-width="2.5"/>
           <path d="M152 80 L128 80" stroke="#38bdf8" stroke-width="2.5"/>
           <rect x="157" y="25" width="95" height="85" rx="14" fill="rgba(245,158,11,0.14)" stroke="#f59e0b" stroke-width="2"/>
           <text x="204" y="55" text-anchor="middle" fill="#fbbf24" font-size="10" font-weight="bold">Mitochondrion</text>
@@ -3323,7 +3267,7 @@
       const strictChk = document.getElementById("toggleStrictLoginMode");
       if (strictChk) strictChk.checked = state.strictNameLogin;
       if (countBadge) countBadge.textContent = `${state.roster.length} Students`;
-      updateMobileLinkedBadge();
+
       const sorted = [...state.roster].sort((a, b) =>
         a.className.localeCompare(b.className) || Number(a.number) - Number(b.number)
       );
