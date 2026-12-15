@@ -252,7 +252,16 @@
           <button onclick="loginAsTeacher()" class="w-full py-3.5 px-5 rounded-2xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-extrabold text-sm shadow-md transition flex items-center justify-center gap-2">
             <i class="fa-solid fa-unlock-keyhole"></i> Unlock Teacher Dashboard
           </button>
+          <div class="flex items-center justify-between pt-1">
+            <button type="button" onclick="promptResetTeacherPasscode()" class="text-[11px] font-semibold text-amber-300 hover:text-amber-200 underline">
+              First time or forgot passcode? Create / Reset Passcode
+            </button>
+            <span class="text-[10px] text-blue-300">SHA-256 Protected</span>
+          </div>
         </div>
+
+        <!-- Inline Status Feedback Box (Visible Immediately on Login/Setup Actions) -->
+        <div id="teacherGateStatusMsg" class="hidden rounded-xl px-3.5 py-2.5 text-xs font-bold border"></div>
 
         <div class="p-3.5 rounded-2xl bg-blue-950/70 border border-blue-800/80 text-[11px] text-blue-200 space-y-1">
           <div class="font-bold text-amber-300"><i class="fa-solid fa-lock mr-1"></i> SecurityVault & IntegritySentinel</div>
@@ -1817,16 +1826,63 @@
       { className: "Form 4C", number: 3, name: "Fong Chi Hang" },
       { className: "Form 4C", number: 4, name: "Ho Sin I" },
       { className: "Form 4C", number: 5, name: "Lam Chon Kit" },
+      { className: "Form 4C", number: 6, name: "Lei Ka Ian" },
+      { className: "Form 4C", number: 7, name: "Leong Hou Yin" },
+      { className: "Form 4C", number: 8, name: "Lo Wing Sze" },
+      { className: "Form 4C", number: 9, name: "Mok Chi Wai" },
+      { className: "Form 4C", number: 10, name: "Ng Tsz Ching" },
+      { className: "Form 4C", number: 11, name: "Pun Man Him" },
+      { className: "Form 4C", number: 12, name: "Tam Hio Tong" },
+      { className: "Form 4C", number: 13, name: "Tang Lok I" },
+      { className: "Form 4C", number: 14, name: "U Ka Wai" },
+      { className: "Form 4C", number: 15, name: "Vong Seng Hin" },
+      { className: "Form 4C", number: 16, name: "Wong Ka Hou" },
+      { className: "Form 4C", number: 17, name: "Wu Si Man" },
+      { className: "Form 4C", number: 18, name: "Yeung Tin Lok" },
+      { className: "Form 4C", number: 19, name: "Yuen Pui Kei" },
+      { className: "Form 4C", number: 20, name: "Zhao Ming Ze" },
+
       { className: "Form 5A", number: 1, name: "Ao Ieong U" },
       { className: "Form 5A", number: 2, name: "Choi Nga Man" },
       { className: "Form 5A", number: 3, name: "Ieong Hou In" },
       { className: "Form 5A", number: 4, name: "Kuok Pui San" },
       { className: "Form 5A", number: 5, name: "Leong Weng Si" },
+      { className: "Form 5A", number: 6, name: "Chan Chi Kit" },
+      { className: "Form 5A", number: 7, name: "Cheang Hio Lam" },
+      { className: "Form 5A", number: 8, name: "Chio Ka Chon" },
+      { className: "Form 5A", number: 9, name: "Fong Nga I" },
+      { className: "Form 5A", number: 10, name: "Ho Man Tou" },
+      { className: "Form 5A", number: 11, name: "Kou Weng Tong" },
+      { className: "Form 5A", number: 12, name: "Lai Sio Wai" },
+      { className: "Form 5A", number: 13, name: "Lam Ka Po" },
+      { className: "Form 5A", number: 14, name: "Lao Tsz Hin" },
+      { className: "Form 5A", number: 15, name: "Lei Sin Mei" },
+      { className: "Form 5A", number: 16, name: "Lou Wai Kin" },
+      { className: "Form 5A", number: 17, name: "Mak Hio Ian" },
+      { className: "Form 5A", number: 18, name: "Ngai Chon Fai" },
+      { className: "Form 5A", number: 19, name: "Si Tou Nga" },
+      { className: "Form 5A", number: 20, name: "Wong Lok Man" },
+
       { className: "Form 6A", number: 1, name: "Chan Mei Ling" },
       { className: "Form 6A", number: 2, name: "Lao Kin Pong" },
       { className: "Form 6A", number: 3, name: "Ngai Wing Lam" },
       { className: "Form 6A", number: 4, name: "Sou Tsz Yan" },
-      { className: "Form 6A", number: 5, name: "Tang Hok Man" }
+      { className: "Form 6A", number: 5, name: "Tang Hok Man" },
+      { className: "Form 6A", number: 6, name: "Au Yeung Hei" },
+      { className: "Form 6A", number: 7, name: "Cheong Man I" },
+      { className: "Form 6A", number: 8, name: "Chong Ka Hou" },
+      { className: "Form 6A", number: 9, name: "Fok Hio Tung" },
+      { className: "Form 6A", number: 10, name: "Ho Wing Hang" },
+      { className: "Form 6A", number: 11, name: "Ip Chi Long" },
+      { className: "Form 6A", number: 12, name: "Kam Sio Meng" },
+      { className: "Form 6A", number: 13, name: "Kuan Pui I" },
+      { className: "Form 6A", number: 14, name: "Lam Hou Yin" },
+      { className: "Form 6A", number: 15, name: "Leong Ka Ian" },
+      { className: "Form 6A", number: 16, name: "Li Tsz Kei" },
+      { className: "Form 6A", number: 17, name: "Mok Weng Lam" },
+      { className: "Form 6A", number: 18, name: "Poon Chi Wai" },
+      { className: "Form 6A", number: 19, name: "Tam Sin U" },
+      { className: "Form 6A", number: 20, name: "Wong Hio Man" }
     ];
 
     const STORAGE_KEYS = {
@@ -1877,35 +1933,6 @@
       studioSelectedForm: "Form 6A",
       studioSelectedUnitId: "6A-W1-4",
       studioGenMode: "ai"
-    };
-
-    const LIVE_APP_URL = "https://ishmyl.github.io/active-classroom/";
-
-    let state = {
-      role: null,
-      previewAsStudent: false,
-      currentStudent: null,
-      strictNameLogin: false,
-      activeTab: "arena",
-      questions: [],
-      roster: [],
-      attemptStats: [],
-      integrityLogs: [],
-      lockedStudents: {},
-      autoLockThreshold: 3,
-      squadScores: [0, 0, 0, 0],
-      openTasks: {
-        "Form 4C": { unitId: "4C-W1-3", active: true, assignedAt: Date.now() },
-        "Form 5A": { unitId: "5A-W1-2", active: true, assignedAt: Date.now() },
-        "Form 6A": { unitId: "6A-W1-4", active: true, assignedAt: Date.now() }
-      },
-      arenaFilteredQuestions: [],
-      arenaCurrentIndex: 0,
-      arenaAnsweredCurrent: false,
-      arenaCurrentOptionMap: [],
-      studioSelectedForm: "Form 6A",
-      studioSelectedUnitId: "6A-W1-4",
-      studioGenMode: "plan"
     };
 
     function sanitizeQuestionsIntoVault(rawList) {
@@ -2203,24 +2230,6 @@
       renderRosterTable();
       updateCloudStatusIndicators();
       showToast("Disconnected from Cloud Sync (Switched to Local Mode).", "info");
-    }
-
-    function savePersistedState() {
-      try {
-        localStorage.setItem(STORAGE_KEYS.QUESTIONS, JSON.stringify(state.questions));
-        localStorage.setItem(STORAGE_KEYS.ROSTER, JSON.stringify(state.roster));
-        localStorage.setItem(STORAGE_KEYS.STATS, JSON.stringify(state.attemptStats));
-        localStorage.setItem(STORAGE_KEYS.OPEN_TASKS, JSON.stringify(state.openTasks));
-        localStorage.setItem(STORAGE_KEYS.STRICT_LOGIN, String(state.strictNameLogin));
-        localStorage.setItem(STORAGE_KEYS.INTEGRITY, JSON.stringify({
-          logs: state.integrityLogs,
-          lockedStudents: state.lockedStudents,
-          autoLockThreshold: state.autoLockThreshold
-        }));
-      } catch (e) {
-        console.warn("Storage warning:", e);
-      }
-      updateArchiveCountBadge();
     }
 
     /*************************************************************************
@@ -2600,24 +2609,61 @@
     async function loginAsTeacher() {
       const pinInput = document.getElementById("loginTeacherPin");
       const pin = (pinInput.value || "").trim();
+      if (!pin) {
+        setTeacherGateStatus("Please enter your 5-character passcode (3 digits + 2 letters).", "error");
+        showToast("Please enter your 5-character passcode.", "error");
+        return;
+      }
       const res = await SecurityVault.verifyPasscode(pin);
       if (!res.ok) {
         if (res.notSetup) {
           syncTeacherLoginGateView();
+          setTeacherGateStatus("No passcode set yet on this browser. Create your 5-character passcode above!", "info");
           showToast("Please create your 5-character passcode first.", "info");
         } else if (res.locked) {
+          setTeacherGateStatus(`Too many failed attempts. Locked for ${res.remainingSeconds}s.`, "error");
           showToast(`Too many failed attempts. Locked for ${res.remainingSeconds}s.`, "error");
         } else {
-          showToast(`Invalid Teacher Passcode (${res.attemptsLeft} attempt(s) left before 30s lockout).`, "error");
+          setTeacherGateStatus(`Wrong passcode (${res.attemptsLeft} attempt(s) left before 30s lockout).`, "error");
+          showToast(`Invalid Teacher Passcode (${res.attemptsLeft} attempt(s) left).`, "error");
         }
         return;
       }
       pinInput.value = "";
+      clearTeacherGateStatus();
       state.role = "teacher";
       state.previewAsStudent = false;
       state.currentStudent = null;
       enterAppSession();
       showToast("Teacher Command Center unlocked.", "success");
+    }
+
+    function setTeacherGateStatus(message, type = "info") {
+      const box = document.getElementById("teacherGateStatusMsg");
+      if (!box) return;
+      const styles = {
+        error: "rounded-xl px-3.5 py-2.5 text-xs font-bold border bg-rose-950/90 border-rose-500 text-rose-200",
+        success: "rounded-xl px-3.5 py-2.5 text-xs font-bold border bg-emerald-950/90 border-emerald-500 text-emerald-200",
+        info: "rounded-xl px-3.5 py-2.5 text-xs font-bold border bg-blue-950/90 border-amber-400/70 text-amber-200"
+      };
+      box.className = styles[type] || styles.info;
+      box.textContent = message;
+      box.classList.remove("hidden");
+    }
+
+    function clearTeacherGateStatus() {
+      const box = document.getElementById("teacherGateStatusMsg");
+      if (box) box.classList.add("hidden");
+    }
+
+    function promptResetTeacherPasscode() {
+      const setupBox = document.getElementById("teacherFirstSetupBox");
+      const loginBox = document.getElementById("teacherStandardLoginBox");
+      if (setupBox && loginBox) {
+        setupBox.classList.remove("hidden");
+        loginBox.classList.add("hidden");
+        setTeacherGateStatus("Set a new 5-character passcode (3 digits + 2 letters) below to overwrite the previous one.", "info");
+      }
     }
 
     function syncTeacherLoginGateView() {
@@ -2628,15 +2674,10 @@
       const isConfigured = SecurityVault.hasCustomPasscode();
       setupBox.classList.toggle("hidden", isConfigured);
       loginBox.classList.toggle("hidden", !isConfigured);
-    }
-
-    function togglePasswordVisibility(inputId, btnEl) {
-      const inp = document.getElementById(inputId);
-      if (!inp) return;
-      const show = inp.type === "password";
-      inp.type = show ? "text" : "password";
-      if (btnEl) {
-        btnEl.innerHTML = show ? '<i class="fa-solid fa-eye-slash"></i>' : '<i class="fa-solid fa-eye"></i>';
+      if (!isConfigured) {
+        setTeacherGateStatus("First-time setup on this browser: create or auto-generate a 5-character passcode (3 digits + 2 letters) above.", "info");
+      } else {
+        clearTeacherGateStatus();
       }
     }
 
@@ -2654,17 +2695,20 @@
       const passcode = (passInp?.value || "").trim();
 
       if (!SecurityVault.isValidFiveCharFormat(passcode)) {
-        showToast("Passcode must be exactly 5 characters: 3 digits (0–9) and 2 letters (A–Z), e.g. 123AB.", "error");
+        setTeacherGateStatus("Invalid format: use exactly 5 characters with 3 digits (0–9) + 2 letters (A–Z), e.g. 123AB.", "error");
+        showToast("Passcode must be 3 digits + 2 letters (5 characters total).", "error");
         return;
       }
 
       const saved = await SecurityVault.setPasscode(passcode);
       if (!saved) {
+        setTeacherGateStatus("Could not save passcode. Check browser storage permissions.", "error");
         showToast("Could not save passcode. Please try again.", "error");
         return;
       }
 
       passInp.value = "";
+      clearTeacherGateStatus();
       syncTeacherLoginGateView();
       state.role = "teacher";
       state.previewAsStudent = false;
@@ -3639,78 +3683,6 @@ Return ONLY a valid JSON array of ${count} objects. Each object must have:
       );
     }
 
-    function renderStudioView() {
-      selectStudioForm(state.studioSelectedForm);
-    }
-
-    function generateAlignedQuestions() {
-      const info = findUnitById(state.studioSelectedUnitId);
-      if (!info) return;
-      const count = Number(document.getElementById("studioQuestionCountSelect").value || 5);
-      const depth = document.getElementById("studioDepthSelect").value;
-      const customNotes = (document.getElementById("studioCustomNotesInput")?.value || "").trim();
-
-      const topicParts = info.unit.topics.split(",").map(s => s.trim()).filter(Boolean);
-      const generated = [];
-
-      for (let i = 0; i < count; i++) {
-        const focusTopic = topicParts[i % topicParts.length] || info.unit.title;
-        const primaryBaa = info.unit.baa[i % info.unit.baa.length] || "A-1";
-        const baaDesc = MACAO_BAA_CATALOG[primaryBaa]?.desc || info.unit.objectives;
-
-        const stem = state.studioGenMode === "notes" && customNotes
-          ? `[Notes Synthesis • ${info.formName}] Based on the lesson notes ("${customNotes.slice(0, 75)}...") and ${info.unit.title}, which conclusion aligns with Macao BAA ${primaryBaa}?`
-          : `[${depth} • ${info.unit.weeks}] In ${info.unit.title}, when investigating "${focusTopic}", which statement accurately reflects the underlying biological mechanism?`;
-
-        const rawOptions = [
-          `${info.unit.objectives} (Aligned with Macao BAA ${primaryBaa}).`,
-          `The process operates independently of cellular energy (ATP), enzymes, or concentration gradients.`,
-          `Structural adaptations in ${focusTopic} prevent any exchange of matter or genetic information.`,
-          `Environmental selection pressures and homeostatic feedback loops have no measurable effect on ${focusTopic}.`
-        ];
-
-        const correctPos = Math.floor(Math.random() * 4);
-        const shuffledOptions = [...rawOptions];
-        [shuffledOptions[0], shuffledOptions[correctPos]] = [shuffledOptions[correctPos], shuffledOptions[0]];
-
-        const newId = `Q-${info.formName.replace("Form ", "")}-${Date.now()}-${i + 1}`;
-        const newQ = {
-          id: newId,
-          form: info.formName,
-          unitId: info.unit.id,
-          type: state.studioGenMode === "notes" ? "Notes BAA Synthesis" : depth,
-          difficulty: info.formName === "Form 6A" ? "DSE Level 4–5" : info.formName === "Form 5A" ? "NSS Level 4" : "IGCSE Extended",
-          domain: info.unit.domain,
-          stem,
-          options: shuffledOptions,
-          _ek: SecurityVault.sealAnswer(newId, correctPos),
-          explanation: `Aligned with ${info.formName} (${info.unit.weeks}: ${info.unit.title}) and Macao BAA ${primaryBaa}: ${baaDesc}`
-        };
-
-        state.questions.unshift(newQ);
-        generated.push(newQ);
-      }
-
-      savePersistedState();
-      populateArenaDropdowns();
-      applyArenaFilters();
-      renderArchiveList();
-      renderDashboardAndMatrix();
-
-      document.getElementById("studioRecentGenCount").textContent = `${generated.length} generated & saved`;
-      document.getElementById("studioGeneratedPreviewList").innerHTML = generated.map(g => `
-        <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-xs space-y-1">
-          <div class="flex items-center justify-between">
-            <span class="font-extrabold text-emerald-700 dark:text-emerald-400">${g.id} • ${g.form}</span>
-            <div class="flex gap-1">${getUnitBaaList(g.unitId).map(c => renderBaaPillHtml(c)).join("")}</div>
-          </div>
-          <p class="font-medium text-slate-800 dark:text-slate-200">${g.stem}</p>
-        </div>
-      `).join("");
-
-      showToast(`Generated ${generated.length} BAA-linked questions and saved to Archive!`, "success");
-    }
-
     function assignCurrentStudioUnitToClass() {
       const info = findUnitById(state.studioSelectedUnitId);
       if (!info) return;
@@ -3984,7 +3956,6 @@ Return ONLY a valid JSON array of ${count} objects. Each object must have:
       }
       updateCloudStatusIndicators();
     }
-    }
 
     function toggleStrictNameLoginSetting() {
       state.strictNameLogin = !!document.getElementById("toggleStrictLoginMode").checked;
@@ -4065,9 +4036,12 @@ Return ONLY a valid JSON array of ${count} objects. Each object must have:
     }
 
     /*************************************************************************
-     * 14. INITIALIZATION ON WINDOW LOAD
+     * 14. INITIALIZATION ON DOM READY & WINDOW LOAD
      *************************************************************************/
-    window.addEventListener("load", function () {
+    let appBootstrapped = false;
+    function bootstrapActiveClassroom() {
+      if (appBootstrapped) return;
+      appBootstrapped = true;
       checkMobileStandaloneBlock();
       window.addEventListener("resize", checkMobileStandaloneBlock);
       loadPersistedState();
@@ -4077,7 +4051,14 @@ Return ONLY a valid JSON array of ${count} objects. Each object must have:
       populateLoginClassDropdown();
       syncTaskAssignUnitDropdown();
       startCloudSyncLoop();
-    });
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", bootstrapActiveClassroom);
+    } else {
+      bootstrapActiveClassroom();
+    }
+    window.addEventListener("load", bootstrapActiveClassroom);
   </script>
 </body>
 </html>
