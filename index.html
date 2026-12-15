@@ -727,48 +727,20 @@
 
           <!-- Right 7 Cols: Question Generator Matrix & Live Preview -->
           <div class="lg:col-span-7 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-4">
-            <!-- Google Gemini API Key & Model Config Card (Teacher-Only) -->
-            <div class="p-4 rounded-2xl bg-gradient-to-r from-indigo-950 via-msyNavy to-slate-900 text-white border border-indigo-700/60 space-y-3">
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <div class="flex items-center gap-2">
-                  <span class="w-7 h-7 rounded-lg bg-amber-400 text-slate-950 flex items-center justify-center text-xs font-extrabold">
-                    <i class="fa-solid fa-sparkles"></i>
-                  </span>
-                  <div>
-                    <h3 class="text-xs sm:text-sm font-extrabold">Google Gemini API — Unlimited AI Question Engine</h3>
-                    <p class="text-[10px] text-blue-200">Teacher-only key stored locally • Never shared with students</p>
-                  </div>
-                </div>
-                <span id="geminiConnectionBadge" class="px-2.5 py-0.5 rounded-full bg-amber-500/20 border border-amber-400/40 text-amber-300 text-[10px] font-extrabold">
-                  Offline Fallback Ready
+            <!-- Built-In Offline BAA Question Engine Banner (Zero API Key Required) -->
+            <div class="p-3.5 rounded-2xl bg-gradient-to-r from-emerald-900 via-msyNavy to-slate-900 text-white border border-emerald-700/60 flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2.5">
+                <span class="w-8 h-8 rounded-xl bg-emerald-400 text-slate-950 flex items-center justify-center text-xs font-extrabold shrink-0">
+                  <i class="fa-solid fa-dna"></i>
                 </span>
-              </div>
-
-              <div class="grid grid-cols-1 sm:grid-cols-12 gap-2">
-                <div class="sm:col-span-6 relative">
-                  <input id="geminiApiKeyInput" type="password" placeholder="Paste free Gemini API Key (AIzaSy...)" class="w-full rounded-xl border border-blue-700 bg-blue-950/80 pl-3 pr-9 py-2 text-xs font-mono text-white placeholder-blue-400 focus:border-amber-400 outline-none" />
-                  <button type="button" onclick="togglePasswordVisibility('geminiApiKeyInput', this)" class="absolute right-2.5 top-1/2 -translate-y-1/2 text-blue-300 hover:text-white text-xs" title="Show/Hide Key">
-                    <i class="fa-solid fa-eye"></i>
-                  </button>
-                </div>
-                <div class="sm:col-span-3">
-                  <select id="geminiModelSelect" class="w-full rounded-xl border border-blue-700 bg-blue-950/80 px-2.5 py-2 text-xs font-bold text-white focus:border-amber-400 outline-none">
-                    <option value="gemini-3.8-flash">gemini-3.8-flash (Fast)</option>
-                    <option value="gemini-3.6-flash">gemini-3.6-flash</option>
-                    <option value="gemini-4-hydrogen">gemini-4-hydrogen</option>
-                    <option value="gemini-4-neon">gemini-4-neon</option>
-                  </select>
-                </div>
-                <div class="sm:col-span-3 flex gap-1.5">
-                  <button type="button" onclick="saveAndTestGeminiKey()" class="flex-1 py-2 px-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-extrabold transition whitespace-nowrap">
-                    <i class="fa-solid fa-plug-circle-check mr-1"></i> Save & Test
-                  </button>
+                <div>
+                  <h3 class="text-xs sm:text-sm font-extrabold">Built-In MSY Biology & Macao BAA Question Engine</h3>
+                  <p class="text-[11px] text-emerald-200">100% self-contained & offline-ready • No external API key or VPN required</p>
                 </div>
               </div>
-              <div class="flex flex-wrap items-center justify-between gap-2 text-[10px] text-blue-200">
-                <span>Get a free key at <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer" class="underline text-amber-300 font-bold">aistudio.google.com/apikey</a></span>
-                <button type="button" onclick="clearGeminiApiKey()" class="text-rose-300 hover:text-rose-200 underline">Remove Saved Key</button>
-              </div>
+              <span class="px-2.5 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/50 text-emerald-300 text-[10px] font-extrabold">
+                Instant Local Engine
+              </span>
             </div>
 
             <div class="flex flex-wrap items-center justify-between gap-2">
@@ -776,22 +748,14 @@
                 <i class="fa-solid fa-wand-magic-sparkles text-amber-500"></i> BAA-Aligned Question Generator
               </h2>
               <div class="flex rounded-xl bg-slate-100 dark:bg-slate-800 p-1 text-xs font-bold">
-                <button onclick="setStudioMode('ai')" id="studioModeAiBtn" class="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-700 shadow-sm">✨ Custom AI Prompt</button>
-                <button onclick="setStudioMode('plan')" id="studioModePlanBtn" class="px-2.5 py-1 rounded-lg text-slate-500">Teaching Plan</button>
+                <button onclick="setStudioMode('plan')" id="studioModePlanBtn" class="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-700 shadow-sm">Teaching Plan</button>
                 <button onclick="setStudioMode('notes')" id="studioModeNotesBtn" class="px-2.5 py-1 rounded-lg text-slate-500">Upload Notes</button>
+                <button onclick="setStudioMode('manual')" id="studioModeManualBtn" class="px-2.5 py-1 rounded-lg text-slate-500">Manual Item</button>
               </div>
             </div>
 
-            <!-- Mode AI: Custom Prompt / Any Biology Topic -->
-            <div id="studioModeAiBox" class="space-y-2">
-              <label class="block text-xs font-bold text-slate-600 dark:text-slate-300">
-                Custom AI Biology Prompt (Works for any Biology topic, lab practical, or exam style)
-              </label>
-              <textarea id="studioCustomAiPromptInput" rows="2" placeholder="e.g., Generate HKDSE-style data-response questions on competitive vs non-competitive enzyme inhibition for Form 5A..." class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 p-2.5 text-xs"></textarea>
-            </div>
-
             <!-- Mode Plan Options -->
-            <div id="studioModePlanBox" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div id="studioModePlanBox" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
                 <label class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1">Curriculum Depth</label>
                 <select id="studioDepthSelect" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-xs font-semibold">
@@ -799,25 +763,52 @@
                   <option value="Beyond-Outline Extension">Beyond-Outline Extension (Experimental / Clinical / Macao Ecology)</option>
                 </select>
               </div>
-              <div class="p-2.5 rounded-xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800 text-[11px] text-emerald-900 dark:text-emerald-200 flex items-center">
-                <i class="fa-solid fa-circle-info mr-1.5 text-emerald-600"></i> Uses selected 2026–2027 MSY Teaching Plan unit & BAA codes.
+              <div>
+                <label class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1">Custom Topic Focus (Optional)</label>
+                <input id="studioCustomTopicInput" type="text" placeholder="e.g., Enzyme inhibition, Osmosis, Pedigrees..." class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-xs" />
               </div>
             </div>
 
             <!-- Mode Notes Upload -->
             <div id="studioModeNotesBox" class="hidden space-y-2">
               <div class="flex items-center justify-between gap-2">
-                <label class="block text-xs font-bold text-slate-600 dark:text-slate-300">Paste Lesson Notes or Upload Text/Markdown/CSV Handout</label>
+                <label class="block text-xs font-bold text-slate-600 dark:text-slate-300">Paste Lesson Notes or Upload Handout (.txt, .md, .csv)</label>
                 <label class="cursor-pointer px-2.5 py-1 rounded-lg bg-slate-200 dark:bg-slate-700 text-[11px] font-bold hover:bg-slate-300">
                   <i class="fa-solid fa-file-arrow-up mr-1"></i> Load File
                   <input type="file" accept=".txt,.md,.csv" onchange="handleStudioNotesFileUpload(event)" class="hidden" />
                 </label>
               </div>
-              <textarea id="studioCustomNotesInput" rows="3" placeholder="Paste lecture notes, lab results, or key terms here..." class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 p-2.5 text-xs"></textarea>
+              <textarea id="studioCustomNotesInput" rows="3" placeholder="Paste lecture notes, definitions, lab results, or key terms here..." class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 p-2.5 text-xs"></textarea>
+            </div>
+
+            <!-- Mode Manual Question Creator -->
+            <div id="studioModeManualBox" class="hidden space-y-2.5 p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+              <div>
+                <label class="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">Question Stem</label>
+                <textarea id="manualQStemInput" rows="2" placeholder="Enter your custom Biology multiple-choice question..." class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 p-2 text-xs"></textarea>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                <input id="manualOpt0" type="text" placeholder="Option A" class="rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-1.5 text-xs" />
+                <input id="manualOpt1" type="text" placeholder="Option B" class="rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-1.5 text-xs" />
+                <input id="manualOpt2" type="text" placeholder="Option C" class="rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-1.5 text-xs" />
+                <input id="manualOpt3" type="text" placeholder="Option D" class="rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-1.5 text-xs" />
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-12 gap-2">
+                <select id="manualCorrectIdx" class="sm:col-span-4 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-2.5 py-1.5 text-xs font-bold">
+                  <option value="0">Correct: Option A</option>
+                  <option value="1">Correct: Option B</option>
+                  <option value="2">Correct: Option C</option>
+                  <option value="3">Correct: Option D</option>
+                </select>
+                <input id="manualExplanationInput" type="text" placeholder="Scientific rationale / BAA explanation..." class="sm:col-span-8 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-1.5 text-xs" />
+              </div>
+              <button type="button" onclick="saveManualBiologyQuestion()" class="w-full py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold transition">
+                <i class="fa-solid fa-plus-circle mr-1"></i> Save Manual Question to Archive
+              </button>
             </div>
 
             <!-- Shared Generation Parameters (Count, Bloom's Level, Language) -->
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            <div id="studioSharedParamsRow" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
               <div>
                 <label class="block text-[11px] font-bold text-slate-500 mb-1">Question Count</label>
                 <select id="studioQuestionCountSelect" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-xs font-semibold">
@@ -838,11 +829,11 @@
                 </select>
               </div>
               <div>
-                <label class="block text-[11px] font-bold text-slate-500 mb-1">Output Language</label>
+                <label class="block text-[11px] font-bold text-slate-500 mb-1">Assessment Label</label>
                 <select id="studioLanguageSelect" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-xs font-semibold">
-                  <option value="English (MSY Secondary English Section)">English (MSY Standard)</option>
-                  <option value="Bilingual English + Traditional Chinese (繁體中文)">Bilingual (EN + 繁體中文)</option>
-                  <option value="Traditional Chinese (繁體中文)">Traditional Chinese (繁體中文)</option>
+                  <option value="MSY Secondary English Section">MSY English Section</option>
+                  <option value="IGCSE / HKDSE Exam Prep">IGCSE / HKDSE Exam Prep</option>
+                  <option value="Lab Practical & Data Check">Lab Practical & Data Check</option>
                 </select>
               </div>
             </div>
@@ -850,7 +841,7 @@
             <!-- Action Buttons -->
             <div class="flex flex-wrap items-center gap-2.5">
               <button id="generateAlignedBtn" onclick="generateAlignedQuestions()" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold shadow-sm transition flex items-center gap-1.5">
-                <i class="fa-solid fa-wand-magic-sparkles"></i> <span>Generate with Gemini AI</span>
+                <i class="fa-solid fa-wand-magic-sparkles"></i> <span>Generate & Link BAA Questions</span>
               </button>
               <button onclick="assignCurrentStudioUnitToClass()" class="px-4 py-2.5 rounded-xl bg-msyNavy hover:bg-blue-950 text-white text-xs font-extrabold shadow-sm transition">
                 <i class="fa-solid fa-bullhorn mr-1.5"></i> Assign & Notify Class Now
@@ -888,6 +879,13 @@
               </p>
             </div>
             <div class="flex flex-wrap items-center gap-2">
+              <button onclick="exportArchiveJsonBackup()" class="px-3 py-2 rounded-xl bg-msyNavy hover:bg-blue-950 text-white text-xs font-bold transition">
+                <i class="fa-solid fa-download mr-1"></i> Backup JSON
+              </button>
+              <label class="cursor-pointer px-3 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 dark:bg-slate-800 text-xs font-bold transition">
+                <i class="fa-solid fa-upload mr-1"></i> Restore JSON
+                <input type="file" accept=".json" onchange="importArchiveJsonBackup(event)" class="hidden" />
+              </label>
               <select id="archiveFormFilter" onchange="renderArchiveList()" class="rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-xs font-semibold">
                 <option value="ALL">All Forms</option>
                 <option value="Form 4C">Form 4C</option>
@@ -1892,8 +1890,6 @@
       OPEN_TASKS: "msy_bio_open_tasks_v2026_baa",
       STRICT_LOGIN: "msy_bio_strict_login_v2026",
       INTEGRITY: "msy_bio_integrity_v2026",
-      GEMINI_KEY: "msy_bio_gemini_key_v1",
-      GEMINI_MODEL: "msy_bio_gemini_model_v1",
       FIREBASE_URL: "msy_bio_firebase_rtdb_url_v1"
     };
 
@@ -1932,8 +1928,20 @@
       arenaCurrentOptionMap: [],
       studioSelectedForm: "Form 6A",
       studioSelectedUnitId: "6A-W1-4",
-      studioGenMode: "ai"
+      studioGenMode: "plan"
     };
+
+    function togglePasswordVisibility(inputId, btn) {
+      const inp = document.getElementById(inputId);
+      if (!inp) return;
+      const isPwd = inp.type === "password";
+      inp.type = isPwd ? "text" : "password";
+      if (btn) {
+        btn.innerHTML = isPwd
+          ? `<i class="fa-solid fa-eye-slash"></i>`
+          : `<i class="fa-solid fa-eye"></i>`;
+      }
+    }
 
     function sanitizeQuestionsIntoVault(rawList) {
       return rawList.map(q => {
@@ -3383,112 +3391,26 @@
 
     function setStudioMode(mode) {
       state.studioGenMode = mode;
-      document.getElementById("studioModeAiBox").classList.toggle("hidden", mode !== "ai");
       document.getElementById("studioModePlanBox").classList.toggle("hidden", mode !== "plan");
       document.getElementById("studioModeNotesBox").classList.toggle("hidden", mode !== "notes");
-      document.getElementById("studioModeAiBtn").className = mode === "ai"
-        ? "px-2.5 py-1 rounded-lg bg-white dark:bg-slate-700 shadow-sm"
-        : "px-2.5 py-1 rounded-lg text-slate-500";
+      document.getElementById("studioModeManualBox").classList.toggle("hidden", mode !== "manual");
+      document.getElementById("studioSharedParamsRow").classList.toggle("hidden", mode === "manual");
+      document.getElementById("generateAlignedBtn").classList.toggle("hidden", mode === "manual");
+
       document.getElementById("studioModePlanBtn").className = mode === "plan"
         ? "px-2.5 py-1 rounded-lg bg-white dark:bg-slate-700 shadow-sm"
         : "px-2.5 py-1 rounded-lg text-slate-500";
       document.getElementById("studioModeNotesBtn").className = mode === "notes"
         ? "px-2.5 py-1 rounded-lg bg-white dark:bg-slate-700 shadow-sm"
         : "px-2.5 py-1 rounded-lg text-slate-500";
+      document.getElementById("studioModeManualBtn").className = mode === "manual"
+        ? "px-2.5 py-1 rounded-lg bg-white dark:bg-slate-700 shadow-sm"
+        : "px-2.5 py-1 rounded-lg text-slate-500";
     }
 
     function renderStudioView() {
       selectStudioForm(state.studioSelectedForm);
-      setStudioMode(state.studioGenMode || "ai");
-      loadSavedGeminiSettingsIntoUi();
-    }
-
-    function getSavedGeminiKey() {
-      if (state.role !== "teacher") return "";
-      try {
-        return (localStorage.getItem(STORAGE_KEYS.GEMINI_KEY) || "").trim();
-      } catch (e) {
-        return "";
-      }
-    }
-
-    function getSavedGeminiModel() {
-      try {
-        return localStorage.getItem(STORAGE_KEYS.GEMINI_MODEL) || "gemini-3.8-flash";
-      } catch (e) {
-        return "gemini-3.8-flash";
-      }
-    }
-
-    function loadSavedGeminiSettingsIntoUi() {
-      const keyInp = document.getElementById("geminiApiKeyInput");
-      const modelSel = document.getElementById("geminiModelSelect");
-      const badge = document.getElementById("geminiConnectionBadge");
-      const savedKey = getSavedGeminiKey();
-      const savedModel = getSavedGeminiModel();
-
-      if (keyInp && savedKey) keyInp.value = savedKey;
-      if (modelSel) modelSel.value = savedModel;
-      if (badge) {
-        if (savedKey) {
-          badge.className = "px-2.5 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/50 text-emerald-300 text-[10px] font-extrabold";
-          badge.textContent = `Gemini Ready (${savedModel})`;
-        } else {
-          badge.className = "px-2.5 py-0.5 rounded-full bg-amber-500/20 border border-amber-400/40 text-amber-300 text-[10px] font-extrabold";
-          badge.textContent = "Offline Fallback Ready";
-        }
-      }
-    }
-
-    async function saveAndTestGeminiKey() {
-      if (state.role !== "teacher") return;
-      const keyInp = document.getElementById("geminiApiKeyInput");
-      const modelSel = document.getElementById("geminiModelSelect");
-      const badge = document.getElementById("geminiConnectionBadge");
-      const key = (keyInp?.value || "").trim();
-      const model = modelSel?.value || "gemini-3.8-flash";
-
-      if (!key) {
-        showToast("Please paste your Google Gemini API key first.", "error");
-        return;
-      }
-
-      if (badge) badge.textContent = "Testing Key...";
-      try {
-        const res = await fetch(
-          `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(key)}`,
-          {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-              contents: [{ parts: [{ text: "Reply with the single word: OK" }] }],
-              generationConfig: { maxOutputTokens: 8 }
-            })
-          }
-        );
-        if (!res.ok) {
-          const errData = await res.json().catch(() => ({}));
-          throw new Error(errData?.error?.message || `HTTP ${res.status}`);
-        }
-        localStorage.setItem(STORAGE_KEYS.GEMINI_KEY, key);
-        localStorage.setItem(STORAGE_KEYS.GEMINI_MODEL, model);
-        loadSavedGeminiSettingsIntoUi();
-        showToast(`Google Gemini API connected (${model})! Unlimited AI generation active.`, "success");
-      } catch (err) {
-        if (badge) {
-          badge.className = "px-2.5 py-0.5 rounded-full bg-rose-500/20 border border-rose-400/50 text-rose-300 text-[10px] font-extrabold";
-          badge.textContent = "Key Verification Failed";
-        }
-        showToast(`Gemini API check failed: ${err.message}`, "error");
-      }
-    }
-
-    function clearGeminiApiKey() {
-      localStorage.removeItem(STORAGE_KEYS.GEMINI_KEY);
-      const keyInp = document.getElementById("geminiApiKeyInput");
-      if (keyInp) keyInp.value = "";
-      loadSavedGeminiSettingsIntoUi();
-      showToast("Removed saved Gemini API key.", "info");
+      setStudioMode(state.studioGenMode || "plan");
     }
 
     function handleStudioNotesFileUpload(event) {
@@ -3503,153 +3425,96 @@
       reader.readAsText(file);
     }
 
-    async function callGeminiBiologyGenerator(info, count, bloom, language, customPrompt, customNotes, depth) {
-      const apiKey = getSavedGeminiKey();
-      const model = getSavedGeminiModel();
-      if (!apiKey) return null;
+    function saveManualBiologyQuestion() {
+      const info = findUnitById(state.studioSelectedUnitId);
+      if (!info) return;
+      const stem = (document.getElementById("manualQStemInput")?.value || "").trim();
+      const opts = [0, 1, 2, 3].map(i => (document.getElementById(`manualOpt${i}`)?.value || "").trim());
+      const correctIdx = Number(document.getElementById("manualCorrectIdx")?.value || 0);
+      const explanation = (document.getElementById("manualExplanationInput")?.value || "").trim() ||
+        `Aligned with ${info.formName} (${info.unit.weeks}: ${info.unit.title}) and Macao BAA ${info.unit.baa.join(", ")}.`;
 
-      const availableBaas = Object.keys(MACAO_BAA_CATALOG).join(", ");
-      const unitBaas = info.unit.baa.join(", ");
-
-      let contextInstruction = "";
-      if (state.studioGenMode === "ai" && customPrompt) {
-        contextInstruction = `Teacher Custom Prompt: "${customPrompt}". Align where relevant to ${info.formName} (${info.unit.title}).`;
-      } else if (state.studioGenMode === "notes" && customNotes) {
-        contextInstruction = `Synthesize questions directly from these uploaded teacher lesson notes:\n"""\n${customNotes.slice(0, 8000)}\n"""\nRelate to ${info.formName} (${info.unit.title}).`;
-      } else {
-        contextInstruction = `Generate ${depth} questions strictly aligned with Macao Sam Yuk School 2026–2027 Teaching Plan:\n- Form: ${info.formName} (${info.book})\n- Unit: ${info.unit.weeks} (${info.unit.dates}) — ${info.unit.title}\n- Topics: ${info.unit.topics}\n- Objectives: ${info.unit.objectives}\n- Preferred Macao BAA Codes: ${unitBaas}`;
+      if (!stem || opts.some(o => !o)) {
+        showToast("Please complete the question stem and all 4 options (A–D).", "error");
+        return;
       }
 
-      const systemPrompt = `You are an expert Secondary Biology assessment author for Macao Sam Yuk School (Secondary English Section), aligned with Macao DSEDJ Basic Academic Attainments (BAA Dispatch No. 52/2024), Cambridge IGCSE, and HKDSE Biology.
-Generate exactly ${count} rigorous multiple-choice questions.
-Target Cognitive Level: ${bloom}.
-Output Language: ${language}.
-${contextInstruction}
+      const newId = `Q-${info.formName.replace("Form ", "")}-MAN-${Date.now()}`;
+      const newQ = {
+        id: newId,
+        form: info.formName,
+        unitId: info.unit.id,
+        type: "Teacher Manual Item",
+        difficulty: "MSY Custom",
+        domain: info.unit.domain,
+        stem,
+        options: opts,
+        _ek: SecurityVault.sealAnswer(newId, correctIdx),
+        explanation
+      };
 
-Return ONLY a valid JSON array of ${count} objects. Each object must have:
-- "stem": string (clear, exam-grade question prompt; include data/experimental scenarios for L3–L6)
-- "options": array of exactly 4 distinct plausible strings (do NOT prefix with A/B/C/D)
-- "answer": integer 0, 1, 2, or 3 indicating the index of the single best option
-- "explanation": string (concise step-by-step biological rationale referencing the exact Macao BAA standard)
-- "difficulty": string (e.g. "Bloom L4 • DSE Level 4–5")
-- "baa": string (one valid code from: ${availableBaas})`;
+      state.questions.unshift(newQ);
+      savePersistedState();
+      populateArenaDropdowns();
+      applyArenaFilters();
+      renderArchiveList();
+      renderDashboardAndMatrix();
 
-      const res = await fetch(
-        `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`,
-        {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            contents: [{ parts: [{ text: systemPrompt }] }],
-            generationConfig: {
-              temperature: 0.65,
-              responseMimeType: "application/json"
-            }
-          })
-        }
-      );
-
-      if (!res.ok) {
-        const errBody = await res.json().catch(() => ({}));
-        throw new Error(errBody?.error?.message || `Gemini HTTP ${res.status}`);
-      }
-
-      const data = await res.json();
-      const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text || "";
-      const cleaned = rawText.replace(/^```json\s*/i, "").replace(/```\s*$/i, "").trim();
-      const parsed = JSON.parse(cleaned);
-      if (!Array.isArray(parsed) || parsed.length === 0) {
-        throw new Error("Gemini returned an empty question array.");
-      }
-
-      return parsed.map((item, idx) => {
-        const opts = Array.isArray(item.options) && item.options.length === 4
-          ? item.options.map(o => String(o))
-          : ["Option A", "Option B", "Option C", "Option D"];
-        const ansIdx = Number.isInteger(item.answer) && item.answer >= 0 && item.answer <= 3 ? item.answer : 0;
-        const newId = `Q-${info.formName.replace("Form ", "")}-AI-${Date.now()}-${idx + 1}`;
-        return {
-          id: newId,
-          form: info.formName,
-          unitId: info.unit.id,
-          type: state.studioGenMode === "ai" ? "Gemini AI Custom" : state.studioGenMode === "notes" ? "Gemini AI Notes" : `Gemini AI (${depth})`,
-          difficulty: String(item.difficulty || bloom),
-          domain: info.unit.domain,
-          stem: String(item.stem || "Biology Question"),
-          options: opts,
-          _ek: SecurityVault.sealAnswer(newId, ansIdx),
-          explanation: String(item.explanation || `Aligned with ${info.unit.title} and Macao BAA ${item.baa || unitBaas}.`)
-        };
-      });
+      document.getElementById("manualQStemInput").value = "";
+      [0, 1, 2, 3].forEach(i => { document.getElementById(`manualOpt${i}`).value = ""; });
+      document.getElementById("manualExplanationInput").value = "";
+      showToast(`Saved custom question ${newId} & sealed answer key!`, "success");
     }
 
-    async function generateAlignedQuestions() {
+    function generateAlignedQuestions() {
       const info = findUnitById(state.studioSelectedUnitId);
       if (!info) return;
       const count = Number(document.getElementById("studioQuestionCountSelect").value || 5);
       const depth = document.getElementById("studioDepthSelect")?.value || "Core";
       const bloom = document.getElementById("studioBloomSelect")?.value || "Mixed (L2–L5)";
-      const language = document.getElementById("studioLanguageSelect")?.value || "English (MSY Secondary English Section)";
-      const customPrompt = (document.getElementById("studioCustomAiPromptInput")?.value || "").trim();
+      const customFocus = (document.getElementById("studioCustomTopicInput")?.value || "").trim();
       const customNotes = (document.getElementById("studioCustomNotesInput")?.value || "").trim();
-      const genBtn = document.getElementById("generateAlignedBtn");
 
-      if (genBtn) {
-        genBtn.disabled = true;
-        genBtn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> <span>Generating...</span>`;
-      }
+      const topicParts = info.unit.topics.split(",").map(s => s.trim()).filter(Boolean);
+      const noteSentences = customNotes
+        ? customNotes.split(/[\n.;!?]+/).map(s => s.trim()).filter(s => s.length >= 18)
+        : [];
 
-      let generated = [];
-      let usedGemini = false;
+      const generated = [];
+      for (let i = 0; i < count; i++) {
+        const focusTopic = customFocus || topicParts[i % topicParts.length] || info.unit.title;
+        const primaryBaa = info.unit.baa[i % info.unit.baa.length] || "A-1";
+        const baaDesc = MACAO_BAA_CATALOG[primaryBaa]?.desc || info.unit.objectives;
+        const noteSnippet = noteSentences.length ? noteSentences[i % noteSentences.length] : "";
 
-      try {
-        if (getSavedGeminiKey()) {
-          generated = await callGeminiBiologyGenerator(info, count, bloom, language, customPrompt, customNotes, depth);
-          usedGemini = true;
-        }
-      } catch (err) {
-        showToast(`Gemini API fallback triggered: ${err.message}`, "error");
-      }
+        const stem = state.studioGenMode === "notes" && noteSnippet
+          ? `[Notes Synthesis • ${info.formName}] Based on the lesson concept ("${noteSnippet.slice(0, 110)}") in ${info.unit.title}, which scientific deduction aligns with Macao BAA ${primaryBaa}?`
+          : `[${depth} • ${info.unit.weeks}] In ${info.unit.title}, when investigating "${focusTopic}", which statement accurately explains the underlying biological mechanism?`;
 
-      if (!usedGemini || !generated || generated.length === 0) {
-        const topicParts = info.unit.topics.split(",").map(s => s.trim()).filter(Boolean);
-        generated = [];
-        for (let i = 0; i < count; i++) {
-          const focusTopic = topicParts[i % topicParts.length] || info.unit.title;
-          const primaryBaa = info.unit.baa[i % info.unit.baa.length] || "A-1";
-          const baaDesc = MACAO_BAA_CATALOG[primaryBaa]?.desc || info.unit.objectives;
+        const rawOptions = [
+          `${info.unit.objectives} (Macao BAA ${primaryBaa}).`,
+          `The mechanism proceeds independently of cellular ATP, enzymatic specificity, or concentration gradients.`,
+          `Structural adaptations in ${focusTopic} prevent any exchange of matter, energy, or genetic information.`,
+          `Selection pressures and homeostatic negative feedback have no measurable impact on ${focusTopic}.`
+        ];
 
-          const stem = state.studioGenMode === "ai" && customPrompt
-            ? `[Custom Topic • ${info.formName}] Regarding "${customPrompt.slice(0, 80)}" in the context of ${info.unit.title}, which deduction aligns with Macao BAA ${primaryBaa}?`
-            : state.studioGenMode === "notes" && customNotes
-              ? `[Notes Synthesis • ${info.formName}] Based on the lesson notes ("${customNotes.slice(0, 75)}...") and ${info.unit.title}, which conclusion aligns with Macao BAA ${primaryBaa}?`
-              : `[${depth} • ${info.unit.weeks}] In ${info.unit.title}, when investigating "${focusTopic}", which statement accurately reflects the underlying biological mechanism?`;
+        const correctPos = Math.floor(Math.random() * 4);
+        const shuffledOptions = [...rawOptions];
+        [shuffledOptions[0], shuffledOptions[correctPos]] = [shuffledOptions[correctPos], shuffledOptions[0]];
 
-          const rawOptions = [
-            `${info.unit.objectives} (Aligned with Macao BAA ${primaryBaa}).`,
-            `The process operates independently of cellular energy (ATP), enzymes, or concentration gradients.`,
-            `Structural adaptations in ${focusTopic} prevent any exchange of matter or genetic information.`,
-            `Environmental selection pressures and homeostatic feedback loops have no measurable effect on ${focusTopic}.`
-          ];
-
-          const correctPos = Math.floor(Math.random() * 4);
-          const shuffledOptions = [...rawOptions];
-          [shuffledOptions[0], shuffledOptions[correctPos]] = [shuffledOptions[correctPos], shuffledOptions[0]];
-
-          const newId = `Q-${info.formName.replace("Form ", "")}-${Date.now()}-${i + 1}`;
-          generated.push({
-            id: newId,
-            form: info.formName,
-            unitId: info.unit.id,
-            type: state.studioGenMode === "notes" ? "Notes BAA Synthesis" : depth,
-            difficulty: bloom,
-            domain: info.unit.domain,
-            stem,
-            options: shuffledOptions,
-            _ek: SecurityVault.sealAnswer(newId, correctPos),
-            explanation: `Aligned with ${info.formName} (${info.unit.weeks}: ${info.unit.title}) and Macao BAA ${primaryBaa}: ${baaDesc}`
-          });
-        }
+        const newId = `Q-${info.formName.replace("Form ", "")}-${Date.now()}-${i + 1}`;
+        generated.push({
+          id: newId,
+          form: info.formName,
+          unitId: info.unit.id,
+          type: state.studioGenMode === "notes" ? "Notes BAA Synthesis" : depth,
+          difficulty: bloom,
+          domain: info.unit.domain,
+          stem,
+          options: shuffledOptions,
+          _ek: SecurityVault.sealAnswer(newId, correctPos),
+          explanation: `Aligned with ${info.formName} (${info.unit.weeks}: ${info.unit.title}) and Macao BAA ${primaryBaa}: ${baaDesc}`
+        });
       }
 
       generated.forEach(item => state.questions.unshift(item));
@@ -3659,12 +3524,7 @@ Return ONLY a valid JSON array of ${count} objects. Each object must have:
       renderArchiveList();
       renderDashboardAndMatrix();
 
-      if (genBtn) {
-        genBtn.disabled = false;
-        genBtn.innerHTML = `<i class="fa-solid fa-wand-magic-sparkles"></i> <span>Generate with Gemini AI</span>`;
-      }
-
-      document.getElementById("studioRecentGenCount").textContent = `${generated.length} generated (${usedGemini ? "Gemini AI" : "Offline Engine"})`;
+      document.getElementById("studioRecentGenCount").textContent = `${generated.length} generated`;
       document.getElementById("studioGeneratedPreviewList").innerHTML = generated.map(g => `
         <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-xs space-y-1">
           <div class="flex items-center justify-between">
@@ -3675,12 +3535,49 @@ Return ONLY a valid JSON array of ${count} objects. Each object must have:
         </div>
       `).join("");
 
-      showToast(
-        usedGemini
-          ? `✨ Generated ${generated.length} Gemini AI questions & sealed answer keys!`
-          : `Generated ${generated.length} offline BAA-linked questions (add Gemini key above for AI generation).`,
-        "success"
-      );
+      showToast(`Generated ${generated.length} BAA-linked questions & sealed answer keys!`, "success");
+    }
+
+    function exportArchiveJsonBackup() {
+      const payload = {
+        exportedAt: new Date().toISOString(),
+        school: "Macao Sam Yuk School",
+        questions: state.questions
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `MSY_Biology_Question_Archive_${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("Exported Question Archive JSON backup.", "success");
+    }
+
+    function importArchiveJsonBackup(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        try {
+          const parsed = JSON.parse(String(e.target?.result || "{}"));
+          const list = Array.isArray(parsed) ? parsed : parsed.questions;
+          if (!Array.isArray(list) || list.length === 0) {
+            showToast("Invalid archive JSON file.", "error");
+            return;
+          }
+          state.questions = sanitizeQuestionsIntoVault(list);
+          savePersistedState();
+          populateArenaDropdowns();
+          applyArenaFilters();
+          renderArchiveList();
+          renderDashboardAndMatrix();
+          showToast(`Restored ${state.questions.length} questions from backup.`, "success");
+        } catch (err) {
+          showToast("Could not parse JSON backup file.", "error");
+        }
+      };
+      reader.readAsText(file);
     }
 
     function assignCurrentStudioUnitToClass() {
